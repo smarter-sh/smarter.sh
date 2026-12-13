@@ -33,7 +33,7 @@ describe('pages', () => {
   test('the home page answers what Smarter is and what problem it solves', async () => {
     renderPage(Home)
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Build AI without engineers' })
+      screen.getByRole('heading', { level: 1, name: 'Take control of your AI' })
     ).toBeInTheDocument()
     // the problem and the solution are told by the explainer video
     expect(screen.getByTitle('The Smarter Project, in five minutes')).toBeInTheDocument()

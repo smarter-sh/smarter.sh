@@ -8,8 +8,8 @@ const exampleTones = ['primary', 'success', 'info', 'warning']
 export const WhatYouBuild = () => (
   <ConsoleCard
     id="what-you-build"
-    title="What your people will build"
-    subtitle="Phase 2 · Production. These four patterns cover much of what organizations ask for first."
+    title="Build AI without engineers"
+    subtitle="What your people will build next. These four patterns cover much of what organizations ask for first."
   >
     <div className="row g-6">
       {examples.map((item, idx) => (

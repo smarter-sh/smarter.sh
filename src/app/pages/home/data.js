@@ -1,4 +1,4 @@
-import { DOCS } from '@/common/constants'
+import { DOCS, PROXY_DOCS } from '@/common/constants'
 
 export const examples = [
   {
@@ -86,7 +86,7 @@ export const audiences = [
     icon: 'lucide:graduation-cap',
     title: 'Universities and schools',
     accent: 'emerald',
-    text: 'Teach AI by building it, with 21 free course designs, and give students and staff assistants that run on your own infrastructure.',
+    text: 'Teach AI by building it, with 23 free course designs, and give students and staff assistants that run on your own infrastructure.',
     href: '/education',
     linkText: 'Smarter for education',
   },
@@ -121,6 +121,11 @@ export const faqsData = [
     question: 'What is Smarter, in plain terms?',
     answer:
       'Smarter is free, open-source software that your organization installs and runs itself. People use it to learn how AI works, to build AI assistants that work with your own documents and systems, and to put those assistants in front of staff, students or customers. Leadership uses it to see and control everything AI-related: who built what, what it can reach, what it said, and what it cost.',
+  },
+  {
+    question: 'Do we have to replace the AI applications we already run?',
+    answer:
+      'No. With Smarter Proxy Service they keep working as they are. An application that calls OpenAI, Anthropic, Google Gemini or another provider through its API changes two settings, the address it calls and the key it sends, and its requests then pass through Smarter’s budgets, guardrails and records. You can move one application at a time. The Proxy covers software that calls a provider’s API. It doesn’t cover people using a provider’s own website or app, such as ChatGPT in a browser.',
   },
   {
     question: 'Do our people need to know how to program?',
@@ -183,6 +188,43 @@ export const highlights = [
   { icon: 'lucide:graduation-cap', text: 'In teaching use at UBC' },
 ]
 
+// The Smarter Proxy Service: the applications on one side of it, the providers on the other, and what
+// an organization controls because every request passes through it.
+export const proxyTeams = [
+  { icon: 'lucide:megaphone', name: 'Marketing', accent: 'amber' },
+  { icon: 'lucide:headset', name: 'Customer support', accent: 'green' },
+  { icon: 'lucide:landmark', name: 'Finance', accent: 'purple' },
+  { icon: 'lucide:code-xml', name: 'Engineering', accent: 'blue' },
+]
+export const proxyProviders = [
+  { icon: 'simple-icons:openai', name: 'OpenAI' },
+  { icon: 'simple-icons:anthropic', name: 'Anthropic' },
+  { icon: 'simple-icons:googlegemini', name: 'Google Gemini' },
+  { icon: 'lucide:server', name: 'Self-hosted models' },
+]
+export const proxyControls = [
+  {
+    title: 'Provider keys stay in Smarter',
+    text: 'Each team or application gets a Smarter key of its own, which you can limit, expire or revoke.',
+    href: `${PROXY_DOCS}#authentication`,
+  },
+  {
+    title: 'Budgets that stop spending',
+    text: 'Cap any team, person or key, in dollars or tokens. At the limit, requests are refused.',
+    href: `${PROXY_DOCS}#usage-and-budgets`,
+  },
+  {
+    title: 'One set of guardrails',
+    text: 'The rules you choose screen prompts on the way out and answers on the way back, for every provider.',
+    href: `${PROXY_DOCS}#guardrails`,
+  },
+  {
+    title: 'An audit trail',
+    text: 'Who sent each request, when, to which model and what it cost, including the ones refused.',
+    href: `${PROXY_DOCS}#the-journal`,
+  },
+]
+
 // One message's way through Smarter, and the record it leaves: a question that passes, then one
 // that a guardrail stops.
 export const pipeline = [
@@ -216,7 +258,7 @@ export const thirtyDays = [
     when: 'Days 1 to 7',
     accent: 'blue',
     title: 'Platform ready',
-    text: 'Smarter is installed. IT sets roles, rules and budgets.',
+    text: 'Smarter is installed. IT sets roles, rules and budgets. The first existing application moves behind the Proxy.',
   },
   {
     days: 7,
