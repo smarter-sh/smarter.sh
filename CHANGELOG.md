@@ -1,3 +1,10 @@
+## [0.18.8](https://github.com/smarter-sh/smarter.sh/compare/v0.18.7...v0.18.8) (2026-12-13)
+
+
+### Bug Fixes
+
+* **home:** separate the Proxy message from building new applications ([#171](https://github.com/smarter-sh/smarter.sh/issues/171)) ([75b0879](https://github.com/smarter-sh/smarter.sh/commit/75b087961ea0f1eaaad77089b61e47ecf6a9c992)), closes [#157](https://github.com/smarter-sh/smarter.sh/issues/157)
+
 ## [0.18.7](https://github.com/smarter-sh/smarter.sh/compare/v0.18.6...v0.18.7) (2026-12-13)
 
 
