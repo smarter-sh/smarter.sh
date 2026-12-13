@@ -1,5 +1,5 @@
 // The break between the page's two messages: above it, the Smarter Proxy Service controls the AI that
-// an organization already runs; below it, people build, teach and extend new applications. A light
+// an organization already runs; below it, people learn, build and extend new applications. A light
 // band as wide as the window, since the cards on either side of it are dark (home.css).
 const Chapter = () => (
   <section id="build-your-own" aria-labelledby="chapter-title" className="home-chapter">
@@ -10,7 +10,7 @@ const Chapter = () => (
       </h2>
       <p className="home-chapter-text">
         Once your existing AI is under control, the same platform is where your people
-        build, teach and extend new applications.
+        learn, build and extend new applications.
       </p>
     </div>
   </section>
