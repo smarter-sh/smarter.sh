@@ -12,7 +12,8 @@
 # 4. release          deploy dist/ to the production S3 bucket and invalidate
 #                     CloudFront (release.yml)
 # 5. merge-main       merge main back into alpha and beta, so that they carry
-#                     the release commit
+#                     the release commit. A conflict fails this job, after
+#                     the deploy: merge main into that branch by hand
 #
 # Each step runs only if the one before it succeeded. A merge whose commits
 # don't call for a new version (e.g. only docs or chore commits) is still
@@ -109,7 +110,9 @@ jobs:
           source-branch: main
           target-branch: alpha
 
+      # even when alpha has a conflict, which a person must resolve
       - name: Merge main into beta
+        if: ${{ !cancelled() }}
         uses: ./.github/actions/merge-branch
         with:
           github-token: ${{ secrets.PAT }}
