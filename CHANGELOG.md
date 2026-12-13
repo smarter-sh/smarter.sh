@@ -1,3 +1,10 @@
+## [0.18.7](https://github.com/smarter-sh/smarter.sh/compare/v0.18.6...v0.18.7) (2026-12-13)
+
+
+### Bug Fixes
+
+* **home:** lead with the Smarter Proxy Service ([#163](https://github.com/smarter-sh/smarter.sh/issues/163)) ([82f81c1](https://github.com/smarter-sh/smarter.sh/commit/82f81c1c243cc742523ada6630a2befa1b4d7a84)), closes [#157](https://github.com/smarter-sh/smarter.sh/issues/157)
+
 ## [0.18.6](https://github.com/smarter-sh/smarter.sh/compare/v0.18.5...v0.18.6) (2026-11-20)
 
 
