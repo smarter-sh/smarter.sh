@@ -6,6 +6,7 @@ import {
 import PageShell from '@/components/site/PageShell'
 import { ConsoleDashboard } from '@/components/site/ConsoleCard'
 import Cover from './components/story/Cover'
+import TakeControl from './components/story/TakeControl'
 import Video from './components/story/Video'
 import { WorksWith } from './components/Story'
 import TryIt from './components/TryIt'
@@ -20,8 +21,8 @@ import './story.css'
 // window, then lays out as the Smarter web console's dashboard, in its default light mode: rows of
 // cards on the console's grid, with the console's own widgets (@smarter.sh/ui-widgets) where the
 // story calls for them. Below the cover, as below the console's title, is the fact of the day: the
-// same Did you know? fact that the console shows today, then the five-minute explainer video,
-// which tells the problem and the solution. The cards after it show the solution at work, then
+// same Did you know? fact that the console shows today, then the Smarter Proxy Service, the project's
+// first message, and the five-minute explainer video, which tells the problem and the solution. The cards after it show the solution at work, then
 // the project itself. Where the deck pictures a point the page makes, the card is a dark one in
 // the deck's look (components/story/, story.css).
 const Home = () => {
@@ -33,15 +34,19 @@ const Home = () => {
           <div className="col-12">
             <DidYouKnowWidget />
           </div>
+          {/* first, control of the AI that the organization already runs */}
+          <div className="col-12">
+            <TakeControl />
+          </div>
           {/* the problem and the solution, in five minutes of video */}
           <div className="col-12">
             <Video />
           </div>
-          {/* the solution at work */}
-          <InstructorsWidget className="col-xl-6" />
+          {/* the solution at work: what people build, then how they learn to */}
           <div className="col-xl-6">
             <WhatYouBuild />
           </div>
+          <InstructorsWidget className="col-xl-6" />
           <TryIt />
           <div className="col-xl-6">
             <SafeByDefault />

@@ -53,8 +53,9 @@ this for every page that uses one. Add new pages there.
   and its own `home.css` (every class prefixed `home-`, using Keen's css variables). Change it in
   that style, not in Tailwind. A few parts take the look of the Smarter pitch deck instead
   (`components/story/`, `story.css`, scoped to `.home-dark`): the cover above the dashboard, and
-  the dark cards for the problem, Smarter in one sentence, Safe by default and the thirty
-  days. Their entrances and canvases
+  the dark cards for the Smarter Proxy Service (`TakeControl.jsx`), the video, Safe by default, the
+  questions and the thirty days. The page's message has an order: take control of the AI that an
+  organization already runs, then build, then teach. Their entrances and canvases
   start as each card scrolls into view (`motion.js`, `scenes.js`). Use that look only where the
   deck pictures a point the page already makes; the page's story and its cards stay. Jest has no
   IntersectionObserver, so tests see each card's final state.

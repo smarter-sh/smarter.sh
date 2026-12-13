@@ -1,5 +1,5 @@
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
-import { COMMUNITY, SLACK } from '@/common/constants'
+import { SLACK } from '@/common/constants'
 import { highlights } from '../../data'
 import { Panel, rise, usePanel } from './Blocks'
 import { useCanvasScene } from './motion'
@@ -22,8 +22,9 @@ const Loop = () => {
   )
 }
 
-// The landing page's first screen, from the pitch deck's cover: its headline word by word, its
-// three words, and the loop, in a band as wide as the window.
+// The landing page's first screen, in the look of the pitch deck's cover: the headline word by
+// word, three words, and the loop, in a band as wide as the window. It says first what the Smarter
+// Proxy Service does for an organization's existing AI, then what its people can build.
 const Cover = () => (
   <Panel id="home" label="The Smarter Project" bleed innerClassName="home-cover">
     <div>
@@ -31,8 +32,8 @@ const Cover = () => (
         The Smarter Project
       </p>
       <h1 className="home-cover-title">
-        <span style={rise(0)}>Build AI</span> <span style={rise(1)}>without</span>{' '}
-        <span style={rise(2)}>engineers</span>
+        <span style={rise(0)}>Take control</span> <span style={rise(1)}>of</span>{' '}
+        <span style={rise(2)}>your AI</span>
       </h1>
       <p className="home-cover-tag">
         <span className="home-c-green" style={rise(0)}>
@@ -42,12 +43,13 @@ const Cover = () => (
           Fast.
         </span>{' '}
         <span className="home-c-blue" style={rise(2)}>
-          In control.
+          Free.
         </span>
       </p>
       <p className="home-cover-lead home-rise" style={rise(10)}>
-        One open-source platform where your people learn to build AI applications, then
-        build the real ones, on infrastructure you own and govern.
+        Put the AI applications you already run behind one checkpoint, with budgets,
+        guardrails and a complete record. Then teach your people to build new ones,
+        without writing code, on infrastructure you own.
       </p>
       <ul className="home-cover-highlights home-rise" style={rise(12)}>
         {highlights.map((item) => (
@@ -58,16 +60,11 @@ const Cover = () => (
         ))}
       </ul>
       <div className="home-cover-buttons home-rise" style={rise(14)}>
-        <a href="#try-it" className="home-dark-btn home-dark-btn-brand">
-          Try it out
+        <a href="#take-control" className="home-dark-btn home-dark-btn-brand">
+          See how it works
         </a>
-        <a
-          href={COMMUNITY}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="home-dark-btn home-dark-btn-light"
-        >
-          Join the community
+        <a href="#try-it" className="home-dark-btn home-dark-btn-light">
+          Try it out
         </a>
         <a
           href={SLACK}

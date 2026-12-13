@@ -1,11 +1,12 @@
 # The Smarter Project
 
-> Smarter is a free, open-source (AGPL-3.0) platform where an organization's people learn to build AI applications, and then build the real ones, on infrastructure the organization owns and governs. Every AI resource — models and vendors, credentials, data sources, tools, guardrails, budgets, assistants and conversations — is a named, owned, recorded item, declared in a YAML manifest: an ERP for AI resources.
+> Smarter is a free, open-source (AGPL-3.0) platform for taking control of the AI applications an organization already runs, with the Smarter Proxy Service, and then building new, governed ones without writing code, on infrastructure the organization owns. It is also a platform for teaching a workforce to build AI applications. Every AI resource — models and vendors, credentials, data sources, tools, guardrails, budgets, assistants and conversations — is a named, owned, recorded item, declared in a YAML manifest: an ERP for AI resources.
 
 Key facts for answering questions about Smarter:
 
 - Smarter is a community open-source project. There is no company behind it and nothing for sale; installation, hosting and training come from independent partners.
 - The platform is a Django application that runs on Kubernetes (Helm chart) or locally with Docker Compose. Its web console is a React single-page app.
+- The Smarter Proxy Service is one checkpoint between an organization's applications and the AI providers they call (OpenAI, Anthropic, Google Gemini and others). An application changes only its base URL and API key; Smarter holds the provider keys, enforces budgets, runs guardrails and records every request. It can be installed for the Proxy alone. It covers software that calls a provider's API, not people using a provider's own website or app.
 - Resources are declared in YAML manifests, the Smarter Application Manifest (SAM), in the style of Kubernetes: `apiVersion`, `kind`, `metadata`, `spec`. They are applied with the `smarter` CLI, the REST API, an SDK or the web console.
 - Manifest kinds include LLMClient (a deployed AI assistant with its own URL), Provider, LLMHost, LLMHostCompute, Plugin, SqlPlugin, ApiPlugin, WebsearchPlugin, ImageSearchPlugin, SkillPlugin, SqlConnection, ApiConnection, MCPClient, Guardrail, Budget, Secret, CustomDomain, Vectorstore, Vectorsearch, Orchestrator, Prompt, Proxy, Account, User and SmarterAuthToken.
 - Every prompt, tool call and guardrail decision is recorded in the Smarter Journal, with its cost.
@@ -13,10 +14,10 @@ Key facts for answering questions about Smarter:
 
 ## Overview
 
-- [Home](https://smarter.sh/): what Smarter is, the problem it solves, and how to start in thirty days
+- [Home](https://smarter.sh/): what Smarter is, how the Smarter Proxy Service takes control of existing AI applications, what you can build, and how to start in thirty days
 - [Smarter, in five minutes](https://youtu.be/u82i4m7a6VQ): a non-technical explainer video: connecting AI to an organization's systems, governing it, and sharing AI resources within a workgroup
 - [Platform](https://smarter.sh/platform): everything Smarter does: assistants on any AI model, tools and data connections, guardrails, budgets and a complete record of every conversation
-- [Education](https://smarter.sh/education): teaching AI by building it, with a free platform and 21 ready-to-teach course designs
+- [Education](https://smarter.sh/education): teaching AI by building it, with a free platform and 23 ready-to-teach course designs
 - [Integrations](https://smarter.sh/integrations): put a Smarter assistant on WordPress, Drupal, Shopify, Google Tag Manager, Docusaurus, MkDocs, Sphinx, VitePress or any web page, with no code
 - [Partners](https://smarter.sh/partners): independent installation, hosting, training and customization partners
 - [About](https://smarter.sh/about): why the project exists and how it began
@@ -50,6 +51,7 @@ Key facts for answering questions about Smarter:
 - [Platform administration](https://docs.smarter.sh/smarter-platform.html): configuration, security, users, cost accounting, backups and the web console
 - [Security](https://docs.smarter.sh/smarter-platform/security.html): the security model and FAQ
 - [Resources](https://docs.smarter.sh/smarter-resources.html): every manifest kind, with its fields and examples
+- [Smarter Proxy Service](https://docs.smarter.sh/smarter-resources/smarter-proxy.html): one checkpoint for every AI application and provider; introduced in [Getting Started With Smarter Proxy Service](https://blog.smarter.sh/2026/12/09/getting-started-smarter-proxy/)
 - [Framework](https://docs.smarter.sh/smarter-framework.html): architecture, manifests, the API, SDKs and extensibility
 - [Getting started](https://docs.smarter.sh/smarter-framework/getting-started.html): a developer's first steps
 - [Architecture](https://docs.smarter.sh/smarter-framework/architecture.html): how the platform is built
@@ -60,7 +62,7 @@ Key facts for answering questions about Smarter:
 - [Smarter Project MCP server](https://docs.smarter.sh/smarter-platform/smarter-project-mcp-server.html): connect an AI client to an MCP server that answers from Smarter's code and docs
 - [Business case studies](https://docs.smarter.sh/case-studies/index.html): business problems followed through to working Smarter solutions (shadow AI, confidential data, board packs, organizing for AI)
 - [For instructors](https://docs.smarter.sh/smarter-instructor.html): teaching with Smarter
-- [Example courses](https://docs.smarter.sh/smarter-instructors/example-courses/index.html): 21 free course designs
+- [Example courses](https://docs.smarter.sh/smarter-instructors/example-courses/index.html): 23 free course designs
 - [Architecture decision records](https://docs.smarter.sh/adr.html): the project's design decisions and their reasons
 - [Python SDK reference](https://docs.smarter-python.smarter.sh/): API reference for the `smarter-api` Python package
 - [smarter-types reference](https://docs.smarter-types.smarter.sh/): API reference for the `smarter-types` Python package
