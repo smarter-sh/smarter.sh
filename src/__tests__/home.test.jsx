@@ -316,6 +316,22 @@ describe('home', () => {
     ).toBeTruthy()
   })
 
+  test('a break separates taking control from the video and the cards about building', () => {
+    renderHome()
+    const chapter = screen.getByRole('region', { name: 'Now build your own' })
+    expect(within(chapter).getByText('Step two')).toBeInTheDocument()
+    const control = screen.getByRole('region', {
+      name: 'Take control of the AI already running in your organization',
+    })
+    expect(within(control).getByText('Step one')).toBeInTheDocument()
+    const follows = (a, b) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(follows(control, chapter)).toBe(true)
+    for (const name of ['Learn. Build. Govern.', 'Build AI without engineers']) {
+      expect(follows(chapter, screen.getByRole('region', { name }))).toBe(true)
+    }
+  })
+
   test('the explainer video plays from YouTube, lazily and without cookies', () => {
     renderHome()
     const card = screen.getByRole('region', { name: 'Learn. Build. Govern.' })
