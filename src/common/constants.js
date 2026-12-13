@@ -4,8 +4,7 @@ export const developedByLink = 'https://github.com/smarter-sh/'
 export const developedBy = 'Lawrence McDaniel'
 export const buyLink = ''
 export const basePath = ''
-export const DEFAULT_PAGE_TITLE =
-  'The Smarter Project | Learn AI. Build with AI. Govern AI.'
+export const DEFAULT_PAGE_TITLE = 'The Smarter Project | Take control of your AI'
 export const CDN = 'https://cdn.smarter.sh'
 export const DOCS = 'https://docs.smarter.sh'
 export const GITHUB = 'https://github.com/smarter-sh'
@@ -14,6 +13,9 @@ export const OPENAPI_DOCS = 'https://ubc.smarter.sh/docs/openapi/'
 // The Smarter Project MCP server of the same platform, which answers questions about Smarter from its code and docs.
 export const SMARTER_PROJECT_MCP = 'https://ubc.smarter.sh/api/v1/mcp/smarter-project/'
 export const QUICK_START = `${DOCS}/smarter-platform/installation/quick-start.html`
+// The Smarter Proxy Service: its documentation, and the blog's introduction to it for managers.
+export const PROXY_DOCS = `${DOCS}/smarter-resources/smarter-proxy.html`
+export const PROXY_GETTING_STARTED = `${BLOG}2026/12/09/getting-started-smarter-proxy/`
 export const COMMUNITY = `${GITHUB}/smarter/discussions`
 // The Smarter Project's Slack workspace, where the community talks in real time.
 export const SLACK =

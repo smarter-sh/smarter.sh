@@ -8,7 +8,7 @@ updates:
       - 'javascript'
       - 'automated pr'
     schedule:
-      interval: 'monthly'
+      interval: 'semiannually'
     # Tailwind CSS 4 needs a migration (its PostCSS plugin is @tailwindcss/postcss, and its
     # configuration moves to CSS), so its major versions are left to a manual upgrade.
     ignore:

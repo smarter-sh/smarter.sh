@@ -26,7 +26,7 @@ describe('router', () => {
       expect(
         await screen.findByRole('heading', {
           level: 1,
-          name: 'Build AI without engineers',
+          name: 'Take control of your AI',
         })
       ).toBeInTheDocument()
     }

@@ -3,7 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import Home from '@/app/pages/home/page'
-import { faqsData } from '@/app/pages/home/data'
+import {
+  faqsData,
+  proxyControls,
+  proxyProviders,
+  proxyTeams,
+} from '@/app/pages/home/data'
 
 // The landing page, laid out as the web console's dashboard in its default light mode.
 const renderHome = () =>
@@ -26,7 +31,7 @@ describe('home', () => {
     // the cover is the pitch deck's dark band, above the dashboard
     const hero = screen.getByRole('heading', {
       level: 1,
-      name: 'Build AI without engineers',
+      name: 'Take control of your AI',
     })
     expect(hero.closest('.keen')).toBeNull()
     const logos = screen.getByRole('region', {
@@ -37,7 +42,8 @@ describe('home', () => {
     expect(logos.closest('.keen')).not.toBeNull()
     for (const title of [
       'Works with the AI and the platforms you already use',
-      'What your people will build',
+      'Take control of the AI already running in your organization',
+      'Build AI without engineers',
       'Assistants built on Smarter',
       'Safe by default, not by policy memo',
       'Free and open source, for everyone',
@@ -253,7 +259,7 @@ describe('home', () => {
     expect(
       within(cover).getByRole('img', { name: 'The Smarter loop: learn, build, govern' })
     ).toBeInTheDocument()
-    for (const word of ['Simple.', 'Fast.', 'In control.']) {
+    for (const word of ['Simple.', 'Fast.', 'Free.']) {
       expect(within(cover).getByText(word)).toBeInTheDocument()
     }
     expect(within(cover).getByRole('link', { name: 'Try it out' })).toHaveAttribute(
@@ -263,6 +269,51 @@ describe('home', () => {
     expect(
       screen.getByRole('region', { name: 'Assistants built on Smarter' })
     ).toHaveAttribute('id', 'try-it')
+  })
+
+  test('take control comes first: the proxy between the applications and the providers', () => {
+    renderHome()
+    const cover = screen.getByRole('region', { name: 'The Smarter Project' })
+    expect(within(cover).getByRole('link', { name: 'See how it works' })).toHaveAttribute(
+      'href',
+      '#take-control'
+    )
+    const card = screen.getByRole('region', {
+      name: 'Take control of the AI already running in your organization',
+    })
+    expect(card).toHaveAttribute('id', 'take-control')
+    for (const [list, items] of [
+      ['Your applications', proxyTeams],
+      ['Your AI providers', proxyProviders],
+    ]) {
+      const names = within(within(card).getByRole('list', { name: list }))
+        .getAllByRole('listitem')
+        .map((item) => item.textContent)
+      expect(names).toEqual(items.map((item) => item.name))
+    }
+    for (const { title, href } of proxyControls) {
+      expect(within(card).getByRole('link', { name: title })).toHaveAttribute(
+        'href',
+        href
+      )
+    }
+    expect(
+      within(card).getByRole('link', { name: 'Get started with the Proxy' })
+    ).toHaveAttribute(
+      'href',
+      'https://blog.smarter.sh/2026/12/09/getting-started-smarter-proxy/'
+    )
+    expect(
+      within(card).getByRole('link', { name: 'Read the documentation' })
+    ).toHaveAttribute(
+      'href',
+      'https://docs.smarter.sh/smarter-resources/smarter-proxy.html'
+    )
+    // before the cards about building new applications
+    const build = screen.getByRole('region', { name: 'Build AI without engineers' })
+    expect(
+      card.compareDocumentPosition(build) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
   })
 
   test('the explainer video plays from YouTube, lazily and without cookies', () => {
