@@ -1,3 +1,10 @@
+## [0.18.9](https://github.com/smarter-sh/smarter.sh/compare/v0.18.8...v0.18.9) (2026-12-13)
+
+
+### Bug Fixes
+
+* **home:** say learn, build and extend, and repair the purgecss bump ([#172](https://github.com/smarter-sh/smarter.sh/issues/172)) ([838edcd](https://github.com/smarter-sh/smarter.sh/commit/838edcd0d72524f486a542f3af420d16d6384ec5)), closes [#157](https://github.com/smarter-sh/smarter.sh/issues/157)
+
 ## [0.18.8](https://github.com/smarter-sh/smarter.sh/compare/v0.18.7...v0.18.8) (2026-12-13)
 
 
