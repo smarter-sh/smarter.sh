@@ -4,9 +4,10 @@
 #
 # Run the Jest unit tests.
 #
-# - Runs on every pull request to main, so that a pull request is tested
-#   before it is merged. Make this check required in main's branch
-#   protection to block merging a pull request whose tests fail.
+# - Runs on every pull request to main or alpha, so that a pull request is
+#   tested before it is merged. Dependabot's go to alpha. Make this check
+#   required in each branch's protection to block merging a pull request
+#   whose tests fail.
 # - Called by pushMain.yml as the first step after a merge to main.
 # - Can be run by hand from the Actions tab, on any branch.
 #------------------------------------------------------------------------------
@@ -18,6 +19,7 @@ on:
   pull_request:
     branches:
       - main
+      - alpha
 
 permissions:
   contents: read
@@ -32,7 +34,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: yarn

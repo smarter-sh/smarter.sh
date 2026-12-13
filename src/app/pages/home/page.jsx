@@ -7,6 +7,7 @@ import PageShell from '@/components/site/PageShell'
 import { ConsoleDashboard } from '@/components/site/ConsoleCard'
 import Cover from './components/story/Cover'
 import TakeControl from './components/story/TakeControl'
+import Chapter from './components/Chapter'
 import Video from './components/story/Video'
 import { WorksWith } from './components/Story'
 import TryIt from './components/TryIt'
@@ -22,8 +23,9 @@ import './story.css'
 // cards on the console's grid, with the console's own widgets (@smarter.sh/ui-widgets) where the
 // story calls for them. Below the cover, as below the console's title, is the fact of the day: the
 // same Did you know? fact that the console shows today, then the Smarter Proxy Service, the project's
-// first message, and the five-minute explainer video, which tells the problem and the solution. The cards after it show the solution at work, then
-// the project itself. Where the deck pictures a point the page makes, the card is a dark one in
+// first message. A light band as wide as the window (Chapter) sets that message apart from the second
+// one, building new applications, which opens with the five-minute explainer video. The cards after it
+// show the solution at work, then the project itself. Where the deck pictures a point the page makes, the card is a dark one in
 // the deck's look (components/story/, story.css).
 const Home = () => {
   return (
@@ -37,6 +39,10 @@ const Home = () => {
           {/* first, control of the AI that the organization already runs */}
           <div className="col-12">
             <TakeControl />
+          </div>
+          {/* the break: from control of existing AI to building new applications */}
+          <div className="col-12">
+            <Chapter />
           </div>
           {/* the problem and the solution, in five minutes of video */}
           <div className="col-12">

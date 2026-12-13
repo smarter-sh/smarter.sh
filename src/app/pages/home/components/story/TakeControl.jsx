@@ -62,11 +62,12 @@ const Route = () => (
 )
 
 // The project's first message: the Smarter Proxy Service, which puts the AI applications that an
-// organization already runs under its control. It comes before the cards about building new ones.
+// organization already runs under its control. It is step one; step two, building new ones, starts at the
+// break below it (Chapter.jsx).
 const TakeControl = () => (
   <Panel
     id="take-control"
-    kicker="Start here"
+    kicker="Step one"
     title="Take control of the AI already running in your organization"
     subtitle="Smarter Proxy Service is the quickest way to do it. It moves OpenAI, Anthropic, Gemini and other providers behind a single checkpoint, with budgets, guardrails and an audit trail. Each application changes two settings: the address it calls and the key it sends."
   >

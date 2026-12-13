@@ -72,7 +72,8 @@ semicolons, single quotes, 90 columns) is the formatting standard. Run it on the
 
 ## How a change reaches production
 
-`.github/workflows/`: `test.yml` runs `yarn test` on pull requests to main. `pushMain.yml`, on a
+`.github/workflows/`: `test.yml` runs `yarn test` on pull requests to main and
+to alpha, where Dependabot's go. `pushMain.yml`, on a
 merge to main, runs the tests again, then semantic-release (`.releaserc`, versioned by the commit
 types), then `build.yml` (`make build`), then `release.yml` (`release.js --skip-build`: sync
 `dist/` to the branch's S3 bucket and invalidate CloudFront), then merges main back into alpha and
