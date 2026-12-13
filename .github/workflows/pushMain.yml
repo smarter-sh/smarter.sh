@@ -61,6 +61,13 @@ jobs:
       - name: Semantic Release
         uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
         id: semantic
+        # The action installs semantic-release and its plugins itself, for this job only. They are not in
+        # package.json, where nothing would use them, and where a version that needs a newer Node than
+        # the workflows have would fail every job's yarn install.
+        with:
+          extra_plugins: |
+            @semantic-release/changelog@7
+            @semantic-release/git@11
         env:
           GITHUB_TOKEN: ${{ secrets.PAT }}
           GIT_COMMITTER_NAME: github-actions[bot]
