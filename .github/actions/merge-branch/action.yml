@@ -1,7 +1,10 @@
 ---
 #------------------------------------------------------------------------------
-# Merge one branch into another, preferring the source branch's changes
-# on conflict, and push the result.
+# Merge one branch into another, and push the result.
+#
+# A conflict fails the job, pushes nothing and lists the files, so that a
+# person resolves it. Preferring one side (-Xtheirs) once undid a dependency
+# update in package.json but not in yarn.lock, and broke yarn install.
 #------------------------------------------------------------------------------
 name: Merge
 description: Merge one branch into another and push the result
@@ -47,7 +50,11 @@ runs:
         git checkout ${{ inputs.source-branch }}
         git pull
         git checkout ${{ inputs.target-branch }}
-        git merge -Xtheirs ${{ inputs.source-branch }}
+        if ! git merge ${{ inputs.source-branch }}; then
+          echo "::error::Could not merge ${{ inputs.source-branch }} into ${{ inputs.target-branch }}. Merge it by hand and push. Files in conflict: $(git diff --name-only --diff-filter=U | tr '\n' ' ')"
+          git merge --abort || true
+          exit 1
+        fi
         git push https://${{ inputs.github-token }}@github.com/${{ github.repository }}.git HEAD:${{ inputs.target-branch }}
 
     - name: Checkout current branch

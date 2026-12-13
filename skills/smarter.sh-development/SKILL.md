@@ -77,7 +77,8 @@ to alpha, where Dependabot's go. `pushMain.yml`, on a
 merge to main, runs the tests again, then semantic-release (`.releaserc`, versioned by the commit
 types), then `build.yml` (`make build`), then `release.yml` (`release.js --skip-build`: sync
 `dist/` to the branch's S3 bucket and invalidate CloudFront), then merges main back into alpha and
-beta. `release.yml` can also be run by hand to deploy alpha or beta.
+beta (`.github/actions/merge-branch`). A conflict there fails the `merge-main` job after the deploy:
+merge main into that branch by hand. `release.yml` can also be run by hand to deploy alpha or beta.
 
 ## Conventions
 
