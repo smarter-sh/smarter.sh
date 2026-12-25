@@ -401,7 +401,9 @@ const Deploy = () => {
                     <>
                       The timing, from{' '}
                       <TextLink
-                        href={sourceFile('llmclient/tasks/deploy_default_api.py')}
+                        href={sourceFile(
+                          'frontoffice/llmclient/tasks/deploy_default_api.py'
+                        )}
                       >
                         deploy_default_api.py
                       </TextLink>
@@ -446,10 +448,10 @@ const Deploy = () => {
               >
                 <p>
                   An account can serve its chatbots from a domain of its own, with a{' '}
-                  <ManifestLink path="custom-domains/example-com.yaml" /> manifest. But
-                  anyone can type a domain into a manifest. A platform that took it at
-                  face value would create records, request certificates and route traffic
-                  for names its tenants don’t own.
+                  <ManifestLink path="smarter/custom-domains/example-com.yaml" />{' '}
+                  manifest. But anyone can type a domain into a manifest. A platform that
+                  took it at face value would create records, request certificates and
+                  route traffic for names its tenants don’t own.
                 </p>
                 <p>
                   So deploying a CustomDomain creates a Route 53 zone for it, and tells
@@ -522,9 +524,9 @@ const Deploy = () => {
               <Part id="try" number={11} title="Lab 1: Talk to the deployed chatbot">
                 <p>
                   Here is the weather chatbot, from its manifest{' '}
-                  <ManifestLink path="llm-clients/llmclient-weather.yaml" />, deployed on
-                  the platform at ubc.smarter.sh. This page is on smarter.sh; the chat
-                  talks to its own host.
+                  <ManifestLink path="smarter/llm-clients/llmclient-weather.yaml" />,
+                  deployed on the platform at ubc.smarter.sh. This page is on smarter.sh;
+                  the chat talks to its own host.
                 </p>
                 <div className="my-8 max-w-3xl">
                   <div className="mb-3">
@@ -577,7 +579,7 @@ const Deploy = () => {
                   an explanation.
                 </p>
                 <div className="my-8">
-                  <ManifestLab initialPath="llm-clients/llmclient-weather.yaml" />
+                  <ManifestLab initialPath="smarter/llm-clients/llmclient-weather.yaml" />
                 </div>
                 <h3>Exercises</h3>
                 <Exercises exercises={labExercises} />
@@ -609,7 +611,9 @@ const Deploy = () => {
                 <p>
                   So once a day, Celery Beat runs{' '}
                   <TextLink
-                    href={sourceFile('llmclient/tasks/delete_orphan_dns_records.py')}
+                    href={sourceFile(
+                      'frontoffice/llmclient/tasks/delete_orphan_dns_records.py'
+                    )}
                   >
                     delete_orphan_dns_records
                   </TextLink>
@@ -654,7 +658,7 @@ const Deploy = () => {
                   caption={
                     <>
                       From{' '}
-                      <TextLink href={sourceFile('infrastructure/services/base.py')}>
+                      <TextLink href={sourceFile('core/infrastructure/services/base.py')}>
                         services/base.py
                       </TextLink>
                       . running_unit_tests() is true exactly when the process is manage.py

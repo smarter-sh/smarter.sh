@@ -72,7 +72,7 @@ export const plugins = [
     },
     file: {
       repo: stackademy,
-      path: 'plugins/sql/stackademy-sql.yaml',
+      path: 'src/frontoffice/plugins/sql/stackademy-sql.yaml',
       kind: 'SqlPlugin',
       name: 'stackademy_sql',
       role: 'Stanley, Stackademy’s course advisor, answers from the course catalog with this query. The model chooses only the values of max_cost and description.',
@@ -110,7 +110,7 @@ sqlData:
     docs: `${R}/llmtool/plugin/api.html`,
     file: {
       repo: stackademy,
-      path: 'plugins/api/stackademy-api.yaml',
+      path: 'src/frontoffice/plugins/api/stackademy-api.yaml',
       kind: 'ApiPlugin',
       name: 'stackademy_api',
       role: 'The same course search as the SqlPlugin, over Stackademy’s web API: the model’s values become ?max_cost=1000&description=AI.',

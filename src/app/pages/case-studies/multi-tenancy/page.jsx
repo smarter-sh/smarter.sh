@@ -92,7 +92,7 @@ const MultiTenancy = () => {
             Probe a live chatbot
           </Button>
           <Button
-            href={sourceFile('apps/account/models/metadata_with_ownership.py')}
+            href={sourceFile('apps/core/account/models/metadata_with_ownership.py')}
             variant="secondary"
             icon="lucide:github"
           >
@@ -242,7 +242,9 @@ const MultiTenancy = () => {
                   Smarter adds two methods to a custom QuerySet that every ownable
                   resource’s manager returns, in{' '}
                   <TextLink
-                    href={sourceFile('apps/account/models/metadata_with_ownership.py')}
+                    href={sourceFile(
+                      'apps/core/account/models/metadata_with_ownership.py'
+                    )}
                   >
                     metadata_with_ownership.py
                   </TextLink>
@@ -377,7 +379,7 @@ const MultiTenancy = () => {
                 </div>
                 <CodeBlock
                   code={PROFILE_CODE}
-                  caption="The second check, trimmed from apps/account/models/user_profile.py. The stored choice is a preference, not a fact."
+                  caption="The second check, trimmed from apps/core/account/models/user_profile.py. The stored choice is a preference, not a fact."
                 />
                 <Callout
                   type="idea"
@@ -457,7 +459,9 @@ const MultiTenancy = () => {
                 <p>
                   So one method, the only one that turns a key into a session, compares
                   the session’s chatbot with the request’s (
-                  <TextLink href={sourceFile('apps/prompt/models/prompt_helper.py')}>
+                  <TextLink
+                    href={sourceFile('apps/backoffice/prompt/models/prompt_helper.py')}
+                  >
                     prompt_helper.py
                   </TextLink>
                   ):
@@ -501,7 +505,9 @@ const MultiTenancy = () => {
                   origins, in its manifest’s <Code>allowedOrigins</Code>, and Smarter
                   plugs them into django-cors-headers through its{' '}
                   <Code>check_request_enabled</Code> signal (
-                  <TextLink href={sourceFile('apps/llmclient/cors.py')}>cors.py</TextLink>
+                  <TextLink href={sourceFile('apps/frontoffice/llmclient/cors.py')}>
+                    cors.py
+                  </TextLink>
                   ):
                 </p>
                 <CodeBlock
@@ -564,7 +570,7 @@ const MultiTenancy = () => {
                     </h3>
                     <p className="text-sm text-keen-600">
                       LLMClient ·{' '}
-                      <ManifestLink path="llm-clients/llmclient-weather.yaml" />
+                      <ManifestLink path="smarter/llm-clients/llmclient-weather.yaml" />
                     </p>
                   </div>
                   <SmarterChatEmbed bot={chatbots.weather} height="560px" />
@@ -645,7 +651,7 @@ const MultiTenancy = () => {
                   platform publishes. Hover over any key for an explanation.
                 </p>
                 <div className="my-8">
-                  <ManifestLab initialPath="llm-clients/llmclient-weather.yaml" />
+                  <ManifestLab initialPath="smarter/llm-clients/llmclient-weather.yaml" />
                 </div>
                 <h3>Exercises</h3>
                 <Exercises exercises={labExercises} />

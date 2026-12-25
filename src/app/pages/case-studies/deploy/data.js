@@ -30,13 +30,13 @@ export const repo = githubRepository('smarter-sh/example-manifests')
 
 export const files = [
   {
-    path: 'llm-clients/llmclient-weather.yaml',
+    path: 'smarter/llm-clients/llmclient-weather.yaml',
     kind: 'LLMClient',
     name: 'weather',
     role: 'The chatbot that this case deploys: its model, instructions, tools and the look of its chat. Its name becomes the first label of its hostname. customDomain, deployed and subdomain are the fields that the deploy is about.',
   },
   {
-    path: 'custom-domains/example-com.yaml',
+    path: 'smarter/custom-domains/example-com.yaml',
     kind: 'CustomDomain',
     name: 'example_com',
     role: 'A claim that a domain belongs to an account. Applying it proves nothing. This one is expected to fail verification: nobody can delegate example.com to Smarter.',

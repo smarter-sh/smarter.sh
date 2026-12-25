@@ -20,13 +20,13 @@ export const repo = githubRepository('smarter-sh/example-manifests')
 
 export const files = [
   {
-    path: 'llm-clients/llmclient-weather.yaml',
+    path: 'smarter/llm-clients/llmclient-weather.yaml',
     kind: 'LLMClient',
     name: 'weather',
     role: 'The weather chatbot that Lab 2 probes. Its allowedOrigins lists https://smarter.sh, which is why its chat works on this page, and why https://example.com gets no CORS header.',
   },
   {
-    path: 'llm-clients/llmclient-math.yaml',
+    path: 'smarter/llm-clients/llmclient-math.yaml',
     kind: 'LLMClient',
     name: 'math',
     role: 'Euclid, the math tutor: another account resource on the same parent domain. In Lab 2, a session key from the weather chatbot is refused here.',

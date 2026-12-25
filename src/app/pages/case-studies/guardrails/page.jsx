@@ -252,8 +252,8 @@ const Guardrails = () => {
                   <Code>spec.guardrails</Code>. That is the whole integration: the code
                   that calls the LLM doesn’t change, and the guardrail is reviewed,
                   versioned and diffed like any other file. Open{' '}
-                  <ManifestLink path="llm-clients/llmclient-smarter-developer.yaml" /> and
-                  find Sam’s four.
+                  <ManifestLink path="smarter/llm-clients/llmclient-smarter-developer.yaml" />{' '}
+                  and find Sam’s four.
                 </p>
                 <p>
                   Each guardrail combines two choices. Its <strong>strategy</strong>{' '}
@@ -432,13 +432,14 @@ const Guardrails = () => {
               <Part id="try" number={9} title="Lab 1: Talk to Sam">
                 <p>
                   Sam runs four guardrails, two on each stage. In priority order:{' '}
-                  <ManifestLink path="guardrails/secrets-redaction-input.yaml" /> and{' '}
-                  <ManifestLink path="guardrails/prompt-injection-keyword-input.yaml" />{' '}
+                  <ManifestLink path="smarter/guardrails/secrets-redaction-input.yaml" />{' '}
+                  and{' '}
+                  <ManifestLink path="smarter/guardrails/prompt-injection-keyword-input.yaml" />{' '}
                   on what you type;{' '}
-                  <ManifestLink path="guardrails/secrets-leak-output.yaml" /> and{' '}
-                  <ManifestLink path="guardrails/script-injection-output.yaml" /> on what
-                  he replies. Work through the experiments, and predict each result from
-                  the manifests before you send it.
+                  <ManifestLink path="smarter/guardrails/secrets-leak-output.yaml" /> and{' '}
+                  <ManifestLink path="smarter/guardrails/script-injection-output.yaml" />{' '}
+                  on what he replies. Work through the experiments, and predict each
+                  result from the manifests before you send it.
                 </p>
                 <div className="my-8 max-w-3xl">
                   <div className="mb-3">
@@ -447,7 +448,7 @@ const Guardrails = () => {
                     </h3>
                     <p className="text-sm text-keen-600">
                       LLMClient ·{' '}
-                      <ManifestLink path="llm-clients/llmclient-smarter-developer.yaml" />
+                      <ManifestLink path="smarter/llm-clients/llmclient-smarter-developer.yaml" />
                     </p>
                   </div>
                   <SmarterChatEmbed bot={chatbots.developer} height="600px" />
@@ -488,7 +489,7 @@ const Guardrails = () => {
                   over any key for an explanation.
                 </p>
                 <div className="my-8">
-                  <ManifestLab initialPath="guardrails/prompt-injection-keyword-input.yaml" />
+                  <ManifestLab initialPath="smarter/guardrails/prompt-injection-keyword-input.yaml" />
                 </div>
                 <h3>Exercises</h3>
                 <Exercises exercises={labExercises} />
@@ -496,7 +497,7 @@ const Guardrails = () => {
                   <p>
                     Go back to the list you wrote in Part 2. Which of your six would Sam’s
                     guardrails catch? Which built-in guardrail, in the{' '}
-                    <TextLink href="https://github.com/smarter-sh/example-manifests/tree/main/guardrails">
+                    <TextLink href="https://github.com/smarter-sh/example-manifests/tree/main/smarter/guardrails">
                       guardrails folder
                     </TextLink>
                     , would catch the others? Which would none of them catch?
@@ -542,10 +543,8 @@ const Guardrails = () => {
                 </Callout>
                 <p>
                   So the defense is in how a message becomes HTML, in{' '}
-                  <TextLink href={sourceFile(`${CHAT_LIB}/messages.ts`)}>
-                    messages.ts
-                  </TextLink>
-                  . It has six layers:
+                  <TextLink href={`${CHAT_LIB}/messages.ts`}>messages.ts</TextLink>. It
+                  has six layers:
                 </p>
                 <CardGrid cards={htmlLayers} />
                 <CodeBlock
@@ -581,7 +580,11 @@ const Guardrails = () => {
                 </Callout>
                 <p>
                   Smarter’s plugins fetch the web through{' '}
-                  <TextLink href={sourceFile('smarter/apps/llmtool/plugin/safe_http.py')}>
+                  <TextLink
+                    href={sourceFile(
+                      'smarter/apps/backoffice/llmtool/plugin/safe_http.py'
+                    )}
+                  >
                     safe_http
                   </TextLink>
                   , a small wrapper around Python’s requests library. Its rules fit in a

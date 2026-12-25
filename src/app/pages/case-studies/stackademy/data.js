@@ -1,68 +1,69 @@
 import { DOCS } from '@/common/constants'
 import { githubRepository } from '@/components/manifest/manifests'
 
-// The case's repository: every manifest of the Stackademy project, which every Smarter platform loads.
+// The case's repository: every manifest of the fictional academy, which every Smarter platform loads. The case
+// studies its course advisors; its back office (accounting, admissions, HR, ...) is there too.
 export const repo = githubRepository('smarter-sh/stackademy')
 
-// The project's ten manifests, in the order that they must be applied: a resource can only refer to
+// The course advisors' ten manifests, in the order that they must be applied: a resource can only refer to
 // resources that already exist. `role` is what the dialog says about each one.
 export const files = [
   {
-    path: 'secrets/smarter-test-db.yaml',
+    path: 'src/frontoffice/secrets/stackademy-catalog-db-password.yaml',
     kind: 'Secret',
-    name: 'smarter_test_user',
+    name: 'stackademy_catalog_db_password',
     role: 'The course database’s password, encrypted. The SqlConnection refers to it by name, so the password is written down in exactly one place.',
   },
   {
-    path: 'secrets/smarter-test-api.yaml',
+    path: 'src/frontoffice/secrets/stackademy-catalog-api-key.yaml',
     kind: 'Secret',
-    name: 'smarter_test_api',
+    name: 'stackademy_catalog_api_key',
     role: 'The key of the course catalogue’s web API. The ApiConnection sends it as a bearer token; the model never sees it.',
   },
   {
-    path: 'secrets/smarter-test-db-proxy-password.yaml',
+    path: 'src/frontoffice/secrets/stackademy-catalog-db-proxy-password.yaml',
     kind: 'Secret',
-    name: 'smarter_test_db_proxy_password',
+    name: 'stackademy_catalog_db_proxy_password',
     role: 'A spare: the password for reaching the database through a proxy server. This project connects directly, so nothing uses it yet.',
   },
   {
-    path: 'connections/sql/smarter-test-db.yaml',
+    path: 'src/frontoffice/connections/sql/stackademy-catalog-db.yaml',
     kind: 'SqlConnection',
-    name: 'smarter_test_db',
+    name: 'stackademy_catalog_db',
     role: 'How to reach the registrar’s MariaDB database: its engine, host, port, database, user and the name of the Secret that holds the password.',
   },
   {
-    path: 'connections/api/smarter-test-api.yaml.tpl',
+    path: 'src/frontoffice/connections/api/stackademy-catalog-api.yaml.tpl',
     kind: 'ApiConnection',
-    name: 'smarter_test_api',
+    name: 'stackademy_catalog_api',
     role: 'How to reach the course catalogue’s web API. A template: each platform fills in its own address in baseUrl when it loads the file.',
   },
   {
-    path: 'plugins/sql/stackademy-sql.yaml',
+    path: 'src/frontoffice/plugins/sql/stackademy-sql.yaml',
     kind: 'SqlPlugin',
     name: 'stackademy_sql',
     role: 'The tool that searches the database: a parameterized SQL query, and the two filters that the model may fill in, described in plain words.',
   },
   {
-    path: 'plugins/api/stackademy-api.yaml',
+    path: 'src/frontoffice/plugins/api/stackademy-api.yaml',
     kind: 'ApiPlugin',
     name: 'stackademy_api',
     role: 'The same tool, over a web API: the same two filters become the query string of a GET request.',
   },
   {
-    path: 'llm-clients/stackademy-sql.yaml',
+    path: 'src/frontoffice/llm-clients/stackademy-sql.yaml',
     kind: 'LLMClient',
     name: 'stackademy_sql',
     role: 'Stanley, the course advisor who uses the database tool: his model, his standing instructions, the text and colors of his chat, and the tools he may use.',
   },
   {
-    path: 'llm-clients/stackademy-api.yaml',
+    path: 'src/frontoffice/llm-clients/stackademy-api.yaml',
     kind: 'LLMClient',
     name: 'stackademy_api',
     role: 'Stanley again, with the web API tool instead of the database tool.',
   },
   {
-    path: 'budgets/stackademy-project.yaml',
+    path: 'src/core/budgets/stackademy-project.yaml',
     kind: 'Budget',
     name: 'stackademy_project',
     role: 'The project’s spending limit: $2,500 a month and $10,000 in all, over six months, after which further requests are refused.',
@@ -85,7 +86,7 @@ export const facts = [
   ['The data', '48 courses, CS101 to CS408, $450–$1,000, with prerequisites'],
   ['Where it lives', 'A private MariaDB database, and a private web API'],
   ['The solution', 'Two AI course advisors with tool calling'],
-  ['Resources', '10 manifests, of 7 kinds'],
+  ['Resources', '10 manifests for the advisors, of 7 kinds'],
   ['Code written', 'None'],
   ['Governance', 'GitHub, pull requests, automated schema checks, a Budget'],
 ]
@@ -276,7 +277,7 @@ export const manifestSections = [
 export const labExercises = [
   {
     title: 'Hover to learn',
-    text: 'Open llm-clients/stackademy-sql.yaml, and hover over defaultSystemRole, allowedOrigins and plugins. Each explanation comes from the LLMClient JSON Schema, the same one the VS Code extension uses.',
+    text: 'Open src/frontoffice/llm-clients/stackademy-sql.yaml, and hover over defaultSystemRole, allowedOrigins and plugins. Each explanation comes from the LLMClient JSON Schema, the same one the VS Code extension uses.',
   },
   {
     title: 'Break a type',
@@ -292,7 +293,7 @@ export const labExercises = [
   },
   {
     title: 'Follow a reference',
-    text: 'In plugins/sql/stackademy-sql.yaml, find connection. Then open the manifest that it names. What would happen if the names didn’t match?',
+    text: 'In src/frontoffice/plugins/sql/stackademy-sql.yaml, find connection. Then open the manifest that it names. What would happen if the names didn’t match?',
   },
 ]
 
