@@ -3,9 +3,9 @@ import { githubRepository } from '@/components/manifest/manifests'
 
 // The source code of the case: the platform's mcpserver app.
 export const SOURCE =
-  'https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/mcpserver'
+  'https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/backoffice/mcpserver'
 export const sourceFile = (name) =>
-  `https://github.com/smarter-sh/smarter/blob/main/smarter/smarter/apps/mcpserver/${name}`
+  `https://github.com/smarter-sh/smarter/blob/main/smarter/smarter/apps/backoffice/mcpserver/${name}`
 
 // The blog post that this case is based on.
 export const POST = `${BLOG}2026/10/28/smarter-project-mcp-server-design/`
@@ -18,19 +18,19 @@ export const repo = githubRepository('smarter-sh/example-manifests')
 
 export const files = [
   {
-    path: 'mcp-clients/smarter-project.yaml.tpl',
+    path: 'smarter/mcp-clients/smarter-project.yaml.tpl',
     kind: 'MCPClient',
     name: 'smarter_project',
     role: 'How an LLMClient reaches the Smarter Project MCP server of its own platform: every repository and the blog, read-only, with no Secret. A template: each platform fills in its own address in endpointUrl when it loads the file.',
   },
   {
-    path: 'mcp-clients/smarter-project-github-cli.yaml.tpl',
+    path: 'smarter/mcp-clients/smarter-project-github-cli.yaml.tpl',
     kind: 'MCPClient',
     name: 'smarter_project_github_cli',
     role: 'The same server, at the endpoint of one repository, smarter-cli. Its tools have no repository argument at all, so the model can’t pick the wrong one.',
   },
   {
-    path: 'llm-clients/llmclient-smarter-developer.yaml',
+    path: 'smarter/llm-clients/llmclient-smarter-developer.yaml',
     kind: 'LLMClient',
     name: 'smarter_developer',
     role: 'Sam, the Smarter Developer Guide: a staff engineer who answers from the smarter_project MCP server, never from memory, and cites the code and posts he read.',
@@ -176,7 +176,7 @@ export const methods = [
   ['tools/call', 'Run this tool, with these arguments.'],
 ]
 
-// index_repository(), in indexer.py: the six steps, each with the problem it solves.
+// index_repository(), in services/indexing/github.py: the six steps, each with the problem it solves.
 export const indexSteps = [
   {
     title: 'Ask whether anything changed',
@@ -227,7 +227,7 @@ export const keywordReasons = [
   },
 ]
 
-// a file's score for one term, in search.py's score_expression()
+// a file's score for one term, in services/search.py's score_expression()
 export const scoreParts = [
   ['contains the term at all', 'a bonus × the term’s weight'],
   ['each occurrence, up to 10', '+ 1 × the weight, per occurrence'],

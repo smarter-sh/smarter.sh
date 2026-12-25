@@ -3,9 +3,9 @@ import { githubRepository } from '@/components/manifest/manifests'
 
 // The contract, in the platform's repository.
 export const CONTRACT_SOURCE =
-  'https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/api/v1/contract'
+  'https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/backoffice/api/v1/contract'
 export const CONTRACT_RAW =
-  'https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract'
+  'https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract'
 export const OPENAPI_RAW = `${CONTRACT_RAW}/openapi.json`
 
 // A file of one of the project's repositories, on GitHub.
@@ -25,25 +25,25 @@ export const repo = githubRepository('smarter-sh/example-manifests')
 
 export const files = [
   {
-    path: 'guardrails/pii-redaction-input.yaml',
+    path: 'smarter/guardrails/pii-redaction-input.yaml',
     kind: 'Guardrail',
     name: 'pii_redaction_input',
     role: 'A Guardrail that redacts personal data from a prompt. The same manifest that the README of every SDK applies, here checked against Guardrail.schema.json.',
   },
   {
-    path: 'budgets/account-monthly-cap.yaml',
+    path: 'smarter/budgets/account-monthly-cap.yaml',
     kind: 'Budget',
     name: 'account_monthly_cap',
     role: 'A monthly spending limit. Its schema has enums and a maximum, which every client checks the same way.',
   },
   {
-    path: 'llm-clients/llmclient-customer-support.yaml',
+    path: 'smarter/llm-clients/llmclient-customer-support.yaml',
     kind: 'LLMClient',
     name: 'customer_support',
     role: 'A customer support assistant, with styles for its chat. The styles sections are the strict parts of the LLMClient schema: a misspelled setting is an error.',
   },
   {
-    path: 'llm-clients/llmclient-smarter-sdk-guide.yaml',
+    path: 'smarter/llm-clients/llmclient-smarter-sdk-guide.yaml',
     kind: 'LLMClient',
     name: 'smarter_sdk_guide',
     role: 'Ada, the Smarter SDK Guide, who answers from the source code of the platform, the three SDKs and the CLI, through one MCPClient per repository.',
@@ -101,7 +101,7 @@ export const seams = [
   },
 ]
 
-// The contract's files, in smarter/apps/api/v1/contract/ and the chat app.
+// The contract's files, in smarter/apps/backoffice/api/v1/contract/ and the chat app.
 export const contractFiles = [
   [
     'openapi.json',
@@ -167,9 +167,9 @@ export const clients = [
     name: 'Smarter Chat',
     language: 'React',
     icon: 'lucide:message-circle',
-    reads: 'chat-contract.schema.json, in the platform’s own repository',
+    reads: 'a copy of chat-contract.schema.json',
     does: 'Generates its TypeScript types with json-schema-to-typescript, and validates every mock response of its tests and stories against the schema.',
-    url: 'https://github.com/smarter-sh/smarter/tree/main/smarter/react/packages/smarter.sh-chat',
+    url: 'https://github.com/smarter-sh/smarter-console/tree/main/packages/smarter.sh-chat',
   },
 ]
 

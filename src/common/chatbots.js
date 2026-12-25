@@ -1,9 +1,9 @@
 /*
  * The Smarter chatbots that smarter.sh embeds with the embed script of @smarter.sh/ui-chat.
  *
- * Each one is a built-in LLMClient of the Smarter platform, whose manifest is in
- * smarter/smarter/apps/llmclient/data/llm-clients/ of github.com/smarter-sh/smarter, or, for the two
- * Stackademy course advisors, in llm-clients/ of github.com/smarter-sh/stackademy, which the platform loads.
+ * Each one is an example LLMClient that every Smarter platform loads, whose manifest is in
+ * smarter/llm-clients/ of github.com/smarter-sh/example-manifests, or, for the two Stackademy course
+ * advisors, in src/frontoffice/llm-clients/ of github.com/smarter-sh/stackademy.
  *
  * `chatbot` is the url of the *deployed* LLMClient on ubc.smarter.sh, where the platform's
  * init job deploys every built-in LLMClient for the Smarter account, 3141-5926-5359. Its manifest

@@ -14,8 +14,7 @@ its `<smarter-chat>` element.
 - **`src/common/chatbots.js`**: one entry per chatbot: `chatbot` (the deployed url),
   `workbenchUrl`, `name`, `apiKey` (public, optional), and the preview's `appName`, `welcome` and
   `examples`. `UI_CHAT_VERSION` pins the embed script's version. The manifests behind them are in
-  the smarter repository (`smarter/smarter/apps/llmclient/data/llm-clients/`) and in stackademy
-  (`llm-clients/`).
+  example-manifests (`smarter/llm-clients/`) and in stackademy (`src/frontoffice/llm-clients/`).
 - **`src/components/site/SmarterChatEmbed.jsx`**: asks the chatbot for its config first, and shows
   the live chat only if it answers. Otherwise it shows `ChatPreview`: the welcome message, the
   example prompts and a link to the workbench. Each chatbot saves its session in its own cookie

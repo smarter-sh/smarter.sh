@@ -69,7 +69,7 @@ import {
  * Case Study: One Contract, Five Clients.
  *
  * A lesson, in the form of a business-school case, built on the platform's api contract
- * (smarter/apps/api/v1/contract) and the blog post "Smarter's OpenAPI Contract": why a platform with
+ * (smarter/apps/backoffice/api/v1/contract) and the blog post "Smarter's OpenAPI Contract": why a platform with
  * clients in many languages needs a machine-readable contract, where to put the seam, how the contract is
  * generated from the models that build the responses and tested on both sides, and how a breaking change
  * is caught and versioned. Ada, the Smarter SDK Guide, is live (src/common/chatbots.js); the committed
@@ -263,7 +263,7 @@ const ApiContract = () => {
                 <p>
                   The contract lives in{' '}
                   <TextLink href={CONTRACT_SOURCE}>
-                    smarter/apps/api/v1/contract/
+                    smarter/apps/backoffice/api/v1/contract/
                   </TextLink>
                   , plus the chat contract in the prompt app. Every file is generated.
                 </p>
@@ -319,7 +319,7 @@ const ApiContract = () => {
                       <TextLink
                         href={github(
                           'smarter',
-                          'smarter/smarter/apps/api/v1/contract/openapi.py'
+                          'smarter/smarter/apps/backoffice/api/v1/contract/openapi.py'
                         )}
                       >
                         openapi.py
@@ -350,7 +350,7 @@ const ApiContract = () => {
                       <TextLink
                         href={github(
                           'smarter',
-                          'smarter/smarter/apps/api/v1/contract/tests/test_openapi.py'
+                          'smarter/smarter/apps/backoffice/api/v1/contract/tests/test_openapi.py'
                         )}
                       >
                         test_openapi.py
@@ -482,7 +482,7 @@ const ApiContract = () => {
                     </h3>
                     <p className="text-sm text-keen-600">
                       LLMClient ·{' '}
-                      <ManifestLink path="llm-clients/llmclient-smarter-sdk-guide.yaml" />
+                      <ManifestLink path="smarter/llm-clients/llmclient-smarter-sdk-guide.yaml" />
                     </p>
                   </div>
                   <SmarterChatEmbed bot={chatbots.sdkGuide} height="640px" />
@@ -619,7 +619,7 @@ const ApiContract = () => {
                   over any key to read its description.
                 </p>
                 <div className="my-8">
-                  <ManifestLab initialPath="guardrails/pii-redaction-input.yaml" />
+                  <ManifestLab initialPath="smarter/guardrails/pii-redaction-input.yaml" />
                 </div>
                 <h3>Exercises</h3>
                 <Exercises exercises={labExercises} />

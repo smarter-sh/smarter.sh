@@ -137,7 +137,7 @@ describe('pages', () => {
     expect(dialog).toHaveTextContent('stackademy_api')
     expect(await within(dialog).findByText(/GitHub didn’t answer/)).toBeInTheDocument()
     expect(global.fetch).toHaveBeenCalledWith(
-      'https://raw.githubusercontent.com/smarter-sh/stackademy/main/plugins/api/stackademy-api.yaml'
+      'https://raw.githubusercontent.com/smarter-sh/stackademy/main/src/frontoffice/plugins/api/stackademy-api.yaml'
     )
   })
 
