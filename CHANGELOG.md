@@ -1,3 +1,10 @@
+## [0.18.10](https://github.com/smarter-sh/smarter.sh/compare/v0.18.9...v0.18.10) (2026-12-25)
+
+
+### Bug Fixes
+
+* **case-studies:** repair links to files that moved on GitHub ([#174](https://github.com/smarter-sh/smarter.sh/issues/174)) ([c2cdb1f](https://github.com/smarter-sh/smarter.sh/commit/c2cdb1f02bbb8d4c5f2335a351230febd66ab51f)), closes [#157](https://github.com/smarter-sh/smarter.sh/issues/157)
+
 ## [0.18.9](https://github.com/smarter-sh/smarter.sh/compare/v0.18.8...v0.18.9) (2026-12-13)
 
 

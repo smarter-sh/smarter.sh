@@ -187,16 +187,16 @@ describe('describePath', () => {
 // manifest is valid against the platform's published schema, and its keys are described.
 const SAM = path.resolve(
   __dirname,
-  '../../../../smarter/smarter/smarter/apps/api/v1/contract/sam'
+  '../../../../smarter/smarter/smarter/apps/backoffice/api/v1/contract/sam'
 )
 const STACKADEMY = path.resolve(__dirname, '../../../../stackademy')
 const local = fs.existsSync(SAM) && fs.existsSync(STACKADEMY)
 ;(local ? describe : describe.skip)('the Stackademy manifests', () => {
   test.each([
-    ['llm-clients/stackademy-sql.yaml', 'LLMClient'],
-    ['plugins/sql/stackademy-sql.yaml', 'SqlPlugin'],
-    ['connections/api/stackademy-catalog-api.yaml.tpl', 'ApiConnection'],
-    ['budgets/stackademy-project.yaml', 'Budget'],
+    ['src/frontoffice/llm-clients/stackademy-sql.yaml', 'LLMClient'],
+    ['src/frontoffice/plugins/sql/stackademy-sql.yaml', 'SqlPlugin'],
+    ['src/frontoffice/connections/api/stackademy-catalog-api.yaml.tpl', 'ApiConnection'],
+    ['src/core/budgets/stackademy-project.yaml', 'Budget'],
   ])('%s is a valid %s', (file, kind) => {
     const real = JSON.parse(fs.readFileSync(`${SAM}/${kind}.schema.json`, 'utf8'))
     const yaml = fs.readFileSync(`${STACKADEMY}/${file}`, 'utf8')

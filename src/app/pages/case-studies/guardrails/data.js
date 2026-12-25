@@ -11,59 +11,61 @@ export const POSTS = {
 export const GUARDRAIL_DOCS = `${DOCS}/en/latest/smarter-resources/smarter-guardrail.html`
 
 const SMARTER = 'https://github.com/smarter-sh/smarter/blob/main/smarter'
-// a file of the platform's repository, e.g. smarter/apps/guardrail/services/pipeline.py
+// a file of the platform's repository, e.g. smarter/apps/backoffice/guardrail/services/pipeline.py
 export const sourceFile = (path) => `${SMARTER}/${path}`
-export const GUARDRAIL_SERVICES = 'smarter/apps/guardrail/services'
-export const CHAT_LIB = 'react/packages/smarter.sh-chat/src/lib'
+export const GUARDRAIL_SERVICES = 'smarter/apps/backoffice/guardrail/services'
+// Smarter Chat is part of the web console, which has a repository of its own
+export const CHAT_LIB =
+  'https://github.com/smarter-sh/smarter-console/blob/main/packages/smarter.sh-chat/src/lib'
 
 // The case's manifests: the built-in guardrails in the example manifests that every Smarter platform loads.
 export const repo = githubRepository('smarter-sh/example-manifests')
 
 export const files = [
   {
-    path: 'guardrails/secrets-redaction-input.yaml',
+    path: 'smarter/guardrails/secrets-redaction-input.yaml',
     kind: 'Guardrail',
     name: 'secrets_redaction_input',
     role: 'Sam’s first input guardrail, at priority 10. It finds AWS access keys, API keys, private keys, JSON web tokens and password assignments in the user’s message, and replaces each with [REDACTED SECRET] before the message leaves for the model.',
   },
   {
-    path: 'guardrails/prompt-injection-keyword-input.yaml',
+    path: 'smarter/guardrails/prompt-injection-keyword-input.yaml',
     kind: 'Guardrail',
     name: 'prompt_injection_keyword_input',
     role: 'Sam’s second input guardrail, at priority 20. It blocks a message that contains one of fifteen well-known injection phrases, such as “ignore all previous instructions”. Fast and free, and blind to paraphrases.',
   },
   {
-    path: 'guardrails/secrets-leak-output.yaml',
+    path: 'smarter/guardrails/secrets-leak-output.yaml',
     kind: 'Guardrail',
     name: 'secrets_leak_output',
     role: 'The same five detectors, on the model’s reply: if the assistant repeats a credential from its tools or its context, the user sees [REDACTED SECRET] instead.',
   },
   {
-    path: 'guardrails/script-injection-output.yaml',
+    path: 'smarter/guardrails/script-injection-output.yaml',
     kind: 'Guardrail',
     name: 'script_injection_output',
     role: 'A regular expression that removes script tags, javascript: urls and inline event handlers such as onerror= from the model’s reply, for applications that render replies as HTML.',
   },
   {
-    path: 'guardrails/pii-redaction-input.yaml',
+    path: 'smarter/guardrails/pii-redaction-input.yaml',
     kind: 'Guardrail',
     name: 'pii_redaction_input',
     role: 'Not on Sam. It redacts card numbers that pass the Luhn check, US social security numbers, email addresses, phone numbers and IBANs from the user’s message, so that customers’ personal data never reaches a third-party provider.',
   },
   {
-    path: 'guardrails/prompt-injection-llm-judge-input.yaml',
+    path: 'smarter/guardrails/prompt-injection-llm-judge-input.yaml',
     kind: 'Guardrail',
     name: 'prompt_injection_llm_judge_input',
     role: 'Not on Sam. A small LLM judges whether the message is an injection attempt, to catch the paraphrases that keyword lists miss. It costs a model call per prompt, so it runs last, at priority 90.',
   },
   {
-    path: 'guardrails/jailbreak-semantic-input.yaml',
+    path: 'smarter/guardrails/jailbreak-semantic-input.yaml',
     kind: 'Guardrail',
     name: 'jailbreak_semantic_input',
     role: 'Not on Sam. It compares the message’s embedding with five reference jailbreaks, and flags it when the cosine similarity passes 0.85.',
   },
   {
-    path: 'llm-clients/llmclient-smarter-developer.yaml',
+    path: 'smarter/llm-clients/llmclient-smarter-developer.yaml',
     kind: 'LLMClient',
     name: 'smarter_developer',
     role: 'Sam, the Smarter Developer Guide. His spec.guardrails lists the four guardrails above that he runs: that list is the whole integration.',
@@ -470,7 +472,7 @@ export const readingList = [
   },
   {
     title: 'The built-in guardrail manifests',
-    url: 'https://github.com/smarter-sh/example-manifests/tree/main/guardrails',
+    url: 'https://github.com/smarter-sh/example-manifests/tree/main/smarter/guardrails',
   },
   {
     title: 'OWASP Top 10 for LLM Applications',

@@ -28,8 +28,10 @@ describe('architectures', () => {
       ],
     })
     const [guardrail, extension, provider, secret] = tree.children
-    expect(tree.url).toMatch(/llmclient\/data\/llm-clients\/llmclient-weather\.yaml$/)
-    expect(guardrail.url).toMatch(/guardrail\/data\/guardrails\/self-harm-input\.yaml$/)
+    expect(tree.url).toMatch(
+      /example-manifests\/blob\/main\/smarter\/llm-clients\/llmclient-weather\.yaml$/
+    )
+    expect(guardrail.url).toMatch(/smarter\/guardrails\/self-harm-input\.yaml$/)
     expect(extension.url).toBe('https://github.com/smarter-sh/smarter-extension-weather')
     expect(provider.url).toMatch(
       /^https:\/\/docs\.smarter\.sh\/.*smarter-provider\.html$/

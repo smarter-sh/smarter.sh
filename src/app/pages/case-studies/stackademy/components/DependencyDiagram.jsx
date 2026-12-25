@@ -36,19 +36,19 @@ const chains = [
   {
     label: 'The database advisor',
     paths: [
-      'secrets/smarter-test-db.yaml',
-      'connections/sql/smarter-test-db.yaml',
-      'plugins/sql/stackademy-sql.yaml',
-      'llm-clients/stackademy-sql.yaml',
+      'src/frontoffice/secrets/stackademy-catalog-db-password.yaml',
+      'src/frontoffice/connections/sql/stackademy-catalog-db.yaml',
+      'src/frontoffice/plugins/sql/stackademy-sql.yaml',
+      'src/frontoffice/llm-clients/stackademy-sql.yaml',
     ],
   },
   {
     label: 'The web API advisor',
     paths: [
-      'secrets/smarter-test-api.yaml',
-      'connections/api/smarter-test-api.yaml.tpl',
-      'plugins/api/stackademy-api.yaml',
-      'llm-clients/stackademy-api.yaml',
+      'src/frontoffice/secrets/stackademy-catalog-api-key.yaml',
+      'src/frontoffice/connections/api/stackademy-catalog-api.yaml.tpl',
+      'src/frontoffice/plugins/api/stackademy-api.yaml',
+      'src/frontoffice/llm-clients/stackademy-api.yaml',
     ],
   },
 ]
@@ -86,7 +86,7 @@ const Arrow = () => (
 )
 
 /*
- * The resources of the Stackademy project and how they refer to one another, from the Secrets on the left to
+ * The resources of Stackademy's course advisors and how they refer to one another, from the Secrets on the left to
  * the assistants on the right, with the Budget that limits them. Every card opens its manifest.
  */
 const DependencyDiagram = () => {
@@ -132,14 +132,16 @@ const DependencyDiagram = () => {
             <IconifyIcon icon="lucide:wallet" className="h-4 w-4" />
             5. Budget, applied last
           </p>
-          <BudgetCard file={byPath['budgets/stackademy-project.yaml']} />
+          <BudgetCard file={byPath['src/core/budgets/stackademy-project.yaml']} />
         </div>
         <div>
           <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sky-700">
             <IconifyIcon icon="lucide:key-round" className="h-4 w-4" />A spare Secret
           </p>
           <Card
-            file={byPath['secrets/smarter-test-db-proxy-password.yaml']}
+            file={
+              byPath['src/frontoffice/secrets/stackademy-catalog-db-proxy-password.yaml']
+            }
             layer={layers[0]}
           />
         </div>

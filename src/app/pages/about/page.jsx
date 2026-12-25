@@ -79,12 +79,12 @@ const About = () => {
                 to which they refer, but oddly, they never actually implement. If that's
                 what you're looking for, then follow this link{' '}
                 <a
-                  href="https://github.com/smarter-sh/smarter/blob/main/smarter/smarter/apps/prompt/functions/function_weather.py"
+                  href="https://github.com/smarter-sh/smarter-extension-weather/blob/main/weather/tools.py"
                   className="group relative inline-flex items-center gap-2 text-primary hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  function_weather.py
+                  the weather Extension
                 </a>{' '}
                 and god speed on your journey.
               </li>

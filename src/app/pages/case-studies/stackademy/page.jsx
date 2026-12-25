@@ -357,13 +357,13 @@ const Stackademy = () => {
                     bot={chatbots.stackademySql}
                     title="Stanley, over the database"
                     tool="SqlPlugin"
-                    path="llm-clients/stackademy-sql.yaml"
+                    path="src/frontoffice/llm-clients/stackademy-sql.yaml"
                   />
                   <Advisor
                     bot={chatbots.stackademyApi}
                     title="Stanley, over the web API"
                     tool="ApiPlugin"
-                    path="llm-clients/stackademy-api.yaml"
+                    path="src/frontoffice/llm-clients/stackademy-api.yaml"
                   />
                 </div>
                 <h3>Experiments</h3>
@@ -396,7 +396,8 @@ const Stackademy = () => {
                   <SmartLink href={repo.url} className="text-primary hover:underline">
                     smarter-sh/stackademy
                   </SmartLink>{' '}
-                  repository on GitHub.
+                  repository on GitHub. The repository holds the whole academy, its back
+                  office included; the advisors are these ten resources.
                 </p>
                 <DependencyDiagram />
                 <ul className="mb-6 max-w-3xl space-y-2 text-[15px] leading-relaxed text-keen-700">
@@ -435,10 +436,10 @@ const Stackademy = () => {
               <Part id="reading" number={8} title="How to read a manifest">
                 <p>
                   Every Smarter manifest, of every kind, has the same five sections. Learn
-                  them once and you can read any of the ten files, or the hundreds in a
+                  them once and you can read any of these ten files, or the hundreds in a
                   larger project. Open{' '}
-                  <ManifestLink path="llm-clients/stackademy-sql.yaml" /> beside this
-                  list.
+                  <ManifestLink path="src/frontoffice/llm-clients/stackademy-sql.yaml" />{' '}
+                  beside this list.
                 </p>
                 <dl className="my-6 max-w-3xl divide-y divide-keen-200 rounded-xl border border-keen-300 bg-white shadow-card">
                   {manifestSections.map((section) => (
@@ -476,8 +477,8 @@ const Stackademy = () => {
 
               <Part id="sql-plugin" number={9} title="Close reading: the SqlPlugin">
                 <p>
-                  <ManifestLink path="plugins/sql/stackademy-sql.yaml" /> is where tool
-                  calling happens, and it rewards a careful reading. Its{' '}
+                  <ManifestLink path="src/frontoffice/plugins/sql/stackademy-sql.yaml" />{' '}
+                  is where tool calling happens, and it rewards a careful reading. Its{' '}
                   <Code>sqlData</Code> holds the query:
                 </p>
                 <QueryBlock />
@@ -520,26 +521,26 @@ const Stackademy = () => {
                 </Callout>
                 <h3>The same tool, over a web API</h3>
                 <p>
-                  <ManifestLink path="plugins/api/stackademy-api.yaml" /> declares the
-                  same two parameters, but its <Code>apiData</Code> names an endpoint and
-                  a method instead of a query: the model’s values become the request’s
-                  query string, <Code>?max_cost=1000&amp;description=AI</Code>. Same
-                  question, same model, a different contract with the data. As Lab 1’s
-                  second experiment showed, what the tool returns sets the ceiling on what
-                  the assistant can say.
+                  <ManifestLink path="src/frontoffice/plugins/api/stackademy-api.yaml" />{' '}
+                  declares the same two parameters, but its <Code>apiData</Code> names an
+                  endpoint and a method instead of a query: the model’s values become the
+                  request’s query string, <Code>?max_cost=1000&amp;description=AI</Code>.
+                  Same question, same model, a different contract with the data. As Lab
+                  1’s second experiment showed, what the tool returns sets the ceiling on
+                  what the assistant can say.
                 </p>
               </Part>
 
               <Part id="lab" number={10} title="Lab 2: The manifest editor">
                 <p>
-                  Here are all ten manifests, read live from GitHub. Change anything. As
-                  you type, the editor checks the YAML, then validates it against the JSON
-                  Schema that the Smarter platform publishes for its kind: the very check
-                  that runs on every pull request to the repository. Hover over any key
-                  for an explanation.
+                  Here are the advisors’ ten manifests, read live from GitHub. Change
+                  anything. As you type, the editor checks the YAML, then validates it
+                  against the JSON Schema that the Smarter platform publishes for its
+                  kind: the very check that runs on every pull request to the repository.
+                  Hover over any key for an explanation.
                 </p>
                 <div className="my-8">
-                  <ManifestLab initialPath="llm-clients/stackademy-sql.yaml" />
+                  <ManifestLab initialPath="src/frontoffice/llm-clients/stackademy-sql.yaml" />
                 </div>
                 <h3>Exercises</h3>
                 <Exercises exercises={labExercises} />
@@ -588,11 +589,11 @@ const Stackademy = () => {
                 <Steps steps={pullRequest} />
                 <p>
                   Spending is governed too.{' '}
-                  <ManifestLink path="budgets/stackademy-project.yaml" /> caps the
-                  database advisor at $2,500 a month and $10,000 over the project’s six
-                  months, warns at 80%, and then refuses further requests. Only a platform
-                  administrator may apply a Budget: the people who build assistants aren’t
-                  the ones who set their limits.
+                  <ManifestLink path="src/core/budgets/stackademy-project.yaml" /> caps
+                  the database advisor at $2,500 a month and $10,000 over the project’s
+                  six months, warns at 80%, and then refuses further requests. Only a
+                  platform administrator may apply a Budget: the people who build
+                  assistants aren’t the ones who set their limits.
                 </p>
                 <Callout type="caution" title="Keep secrets secret">
                   <p>

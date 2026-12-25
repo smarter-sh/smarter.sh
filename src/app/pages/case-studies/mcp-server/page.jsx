@@ -332,9 +332,11 @@ const McpServer = () => {
               <Part id="indexing" number={6} title="Building the index">
                 <p>
                   <Code>index_repository()</Code>, in{' '}
-                  <TextLink href={sourceFile('indexer.py')}>indexer.py</TextLink>, keeps
-                  one repository’s index up to date with its main branch. Each of its six
-                  steps solves a specific problem.
+                  <TextLink href={sourceFile('services/indexing/github.py')}>
+                    services/indexing/github.py
+                  </TextLink>
+                  , keeps one repository’s index up to date with its main branch. Each of
+                  its six steps solves a specific problem.
                 </p>
                 <Steps
                   steps={indexSteps.map((step) => (
@@ -363,7 +365,7 @@ const McpServer = () => {
                 <CodeBlock
                   code={EXCLUDED_CODE}
                   number={3}
-                  caption="What the indexer leaves out, from indexer.py."
+                  caption="What the indexer leaves out, from services/indexing/github.py."
                 />
                 <p>
                   Step 6 is what makes a refresh safe to run while people are searching:
@@ -371,7 +373,7 @@ const McpServer = () => {
                 <CodeBlock
                   code={STORE_CODE}
                   number={4}
-                  caption="The swap, trimmed from indexer.py. Every change inside transaction.atomic() happens, or none does, and no other query sees it half-finished."
+                  caption="The swap, trimmed from services/indexing/github.py. Every change inside transaction.atomic() happens, or none does, and no other query sees it half-finished."
                 />
                 <Callout type="caution" title="A stale index beats an empty one">
                   <p>
@@ -403,10 +405,12 @@ const McpServer = () => {
                 <h3>Ranking, step by step</h3>
                 <p>
                   The ranking, in{' '}
-                  <TextLink href={sourceFile('search.py')}>search.py</TextLink>, is a
-                  version of a classic technique, <strong>TF-IDF</strong>: term frequency
-                  times inverse document frequency. A word counts for more when it appears
-                  often in a file, and rarely across all files.
+                  <TextLink href={sourceFile('services/search.py')}>
+                    services/search.py
+                  </TextLink>
+                  , is a version of a classic technique, <strong>TF-IDF</strong>: term
+                  frequency times inverse document frequency. A word counts for more when
+                  it appears often in a file, and rarely across all files.
                 </p>
                 <ol className="mb-6 max-w-3xl list-decimal space-y-2 ps-6 text-[15px] leading-relaxed text-keen-700">
                   <li>
@@ -425,7 +429,7 @@ const McpServer = () => {
                 <CodeBlock
                   code={SCORE_CODE}
                   number={5}
-                  caption="The score, as a Django ORM expression, from search.py. The database does the arithmetic; only the ten or so winning files are read into Python."
+                  caption="The score, as a Django ORM expression, from services/search.py. The database does the arithmetic; only the ten or so winning files are read into Python."
                 />
                 <Callout type="caution" title="Cap what can be inflated">
                   <p>
@@ -461,8 +465,10 @@ const McpServer = () => {
               <Part id="tools" number={8} title="Tools designed for an LLM, not a person">
                 <p>
                   The server offers eight tools, all read-only. Each is a small class in{' '}
-                  <TextLink href={sourceFile('tools.py')}>tools.py</TextLink>, with a
-                  name, a description, a Pydantic model of its arguments and a{' '}
+                  <TextLink href={sourceFile('protocol/tools/public.py')}>
+                    protocol/tools/public.py
+                  </TextLink>
+                  , with a name, a description, a Pydantic model of its arguments and a{' '}
                   <Code>run()</Code> method that returns Markdown.
                 </p>
                 <Table head={['Tool', 'What it returns']} rows={tools} />
@@ -503,8 +509,11 @@ const McpServer = () => {
                   <strong>instructions</strong>, text that the client adds to the model’s
                   system prompt. They’re the one chance a tool’s author gets to talk to
                   the model directly. This server spends it on strategy. Here they are,
-                  from <TextLink href={sourceFile('server.py')}>server.py</TextLink>, with
-                  the template’s placeholders left in:
+                  from{' '}
+                  <TextLink href={sourceFile('protocol/public.py')}>
+                    protocol/public.py
+                  </TextLink>
+                  , with the template’s placeholders left in:
                 </p>
                 <CodeBlock
                   code={SERVER_INSTRUCTIONS}
@@ -540,9 +549,9 @@ const McpServer = () => {
                 <p>
                   Sam, the Smarter Developer Guide, is a Smarter LLMClient with no plugins
                   and one MCPClient:{' '}
-                  <ManifestLink path="mcp-clients/smarter-project.yaml.tpl" />. Everything
-                  he knows about Smarter, he looks up. Work through the experiments, and
-                  watch for links to exact lines of code.
+                  <ManifestLink path="smarter/mcp-clients/smarter-project.yaml.tpl" />.
+                  Everything he knows about Smarter, he looks up. Work through the
+                  experiments, and watch for links to exact lines of code.
                 </p>
                 <div className="my-8 max-w-3xl">
                   <div className="mb-3">
@@ -551,7 +560,7 @@ const McpServer = () => {
                     </h3>
                     <p className="text-sm text-keen-600">
                       LLMClient ·{' '}
-                      <ManifestLink path="llm-clients/llmclient-smarter-developer.yaml" />
+                      <ManifestLink path="smarter/llm-clients/llmclient-smarter-developer.yaml" />
                     </p>
                   </div>
                   <SmarterChatEmbed bot={chatbots.developer} height="640px" />
@@ -600,7 +609,7 @@ const McpServer = () => {
                   explanation.
                 </p>
                 <div className="my-8">
-                  <ManifestLab initialPath="mcp-clients/smarter-project.yaml.tpl" />
+                  <ManifestLab initialPath="smarter/mcp-clients/smarter-project.yaml.tpl" />
                 </div>
                 <h3>Exercises</h3>
                 <Exercises exercises={labExercises} />
@@ -644,7 +653,10 @@ const McpServer = () => {
                   Requests. The cache’s atomic <Code>add()</Code> and <Code>incr()</Code>{' '}
                   mean that two pods counting the same client can’t lose a request between
                   them (
-                  <TextLink href={sourceFile('ratelimit.py')}>ratelimit.py</TextLink>).
+                  <TextLink href={sourceFile('protocol/ratelimit.py')}>
+                    protocol/ratelimit.py
+                  </TextLink>
+                  ).
                 </p>
                 <Callout type="idea">
                   <p>

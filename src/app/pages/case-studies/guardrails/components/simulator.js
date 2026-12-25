@@ -1,7 +1,7 @@
 /*
  * A JavaScript copy of Sam's four guardrails, for Lab 2: their patterns, from the manifests in
- * github.com/smarter-sh/example-manifests/guardrails and the detectors in
- * smarter/apps/guardrail/services/strategies/detectors.py, and the pipeline's rules, from pipeline.py.
+ * github.com/smarter-sh/example-manifests/smarter/guardrails and the detectors in
+ * smarter/apps/backoffice/guardrail/services/strategies/detectors.py, and the pipeline's rules, from pipeline.py.
  * It's for learning: the platform runs the Python originals.
  */
 

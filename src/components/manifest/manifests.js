@@ -4,9 +4,9 @@
  * raw.githubusercontent.com allows any web site to read them (Access-Control-Allow-Origin: *).
  */
 
-// the JSON Schema of each SAM kind, which the Smarter platform publishes (smarter.apps.api.v1.contract).
+// the JSON Schema of each SAM kind, which the Smarter platform publishes (smarter.apps.backoffice.api.v1.contract).
 export const SAM_SCHEMAS =
-  'https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam'
+  'https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam'
 
 /**
  * A manifest repository on GitHub, e.g. smarter-sh/stackademy.
