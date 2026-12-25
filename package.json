@@ -1,6 +1,6 @@
 {
   "name": "smarter.sh",
-  "version": "0.18.9",
+  "version": "0.18.10",
   "description": "An AI resource orchestration platform.",
   "private": true,
   "type": "module",
