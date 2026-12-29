@@ -1,31 +1,12 @@
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { SLACK } from '@/common/constants'
-import { highlights, products } from '../../data'
-import { Panel, rise, usePanel } from './Blocks'
-import { useCanvasScene } from './motion'
-import { loopScene } from './scenes'
-
-const LOOP_WORDS = ['Learn', 'Build', 'Govern']
-
-// The Smarter loop, drawing itself while its panel is on screen: people flow around it from
-// learning to building to governing.
-const Loop = () => {
-  const { visible } = usePanel()
-  const ref = useCanvasScene((w, h) => loopScene(w, h, { words: LOOP_WORDS }), visible)
-  return (
-    <canvas
-      ref={ref}
-      className="home-loop"
-      role="img"
-      aria-label="The Smarter loop: learn, build, govern"
-    />
-  )
-}
+import { highlights } from '../../data'
+import { Panel, rise } from './Blocks'
+import Video from './Video'
 
 // The landing page's first screen, in the look of the pitch deck's cover: the headline word by
-// word, three words, the two flagship products, and the loop, in a band as wide as the window. The
-// Smarter Proxy Service, for the AI that an organization already runs, comes before Smarter App
-// Builder, for new applications: the order of the page.
+// word, three words, and the explainer video, in a band as wide as the window. The two flagship
+// products are introduced below it, in the page's order: Smarter Proxy Service, then App Builder.
 const Cover = () => (
   <Panel id="home" label="The Smarter Project" bleed innerClassName="home-cover">
     <div>
@@ -47,21 +28,6 @@ const Cover = () => (
           Free.
         </span>
       </p>
-      <ul
-        className="home-cover-products home-rise"
-        style={rise(10)}
-        aria-label="Our two flagship products"
-      >
-        {products.map((product) => (
-          <li key={product.name} className={`home-a-${product.accent}`}>
-            <a href={product.href}>
-              <IconifyIcon icon={product.icon} width={22} height={22} />
-              <b>{product.name}</b>
-              <span>{product.text}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
       <ul className="home-cover-highlights home-rise" style={rise(12)}>
         {highlights.map((item) => (
           <li key={item.text}>
@@ -88,7 +54,7 @@ const Cover = () => (
         </a>
       </div>
     </div>
-    <Loop />
+    <Video />
   </Panel>
 )
 export default Cover

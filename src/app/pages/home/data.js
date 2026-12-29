@@ -1,34 +1,53 @@
 import { DOCS, PROXY_DOCS } from '@/common/constants'
 
-// Smarter App Builder: how a conversation with it becomes a working app, and what organizations ask
-// it for first.
-export const builderSteps = [
+// Smarter's building blocks: every kind of resource that a manifest can declare, by family, from the
+// foundation up. They are the members of SAMKinds, without the two deprecated names (Plugin and
+// SmarterAuthToken):
+// https://github.com/smarter-sh/smarter-types/blob/main/src/smarter_types/kinds/sam_kinds.py
+// BuildingBlocks.jsx draws a block for each family, and names its kinds for screen readers.
+export const blockFamilies = [
   {
-    icon: 'lucide:message-circle',
-    title: 'You describe it',
-    text: 'Say what you need in your own words. App Builder asks who will use it, what they will ask, and what it must never do.',
+    name: 'Control',
+    accent: 'plain',
+    kinds: ['Account', 'User', 'AuthToken', 'Secret', 'Budget', 'Guardrail'],
   },
   {
-    icon: 'lucide:file-text',
-    title: 'It writes the design',
-    text: 'Your requirements and decisions become a document in plain language, which you can read and change.',
+    name: 'AI models',
+    accent: 'purple',
+    kinds: ['Provider', 'LLMHost', 'LLMHostCompute', 'Proxy'],
   },
   {
-    icon: 'lucide:boxes',
-    title: 'It builds the app',
-    text: 'It writes every part: the assistant, its data connections and its guardrails. Smarter checks each one.',
+    name: 'Data',
+    accent: 'green',
+    kinds: [
+      'SqlConnection',
+      'ApiConnection',
+      'Database',
+      'FileStore',
+      'Vectorstore',
+      'Catalog',
+    ],
   },
   {
-    icon: 'lucide:circle-play',
-    title: 'You try it',
-    text: 'Once you agree, the app goes live on your platform. Come back any time to change it.',
+    name: 'Tools',
+    accent: 'blue',
+    kinds: [
+      'SqlPlugin',
+      'ApiPlugin',
+      'StaticPlugin',
+      'SkillPlugin',
+      'FileLibraryPlugin',
+      'WebsearchPlugin',
+      'ImageSearchPlugin',
+      'Vectorsearch',
+      'MCPClient',
+    ],
   },
-]
-export const builderExamples = [
-  'Policy assistant',
-  'Student or customer advisor',
-  'Data assistant',
-  'Research assistant',
+  {
+    name: 'Assistants',
+    accent: 'amber',
+    kinds: ['LLMClient', 'Prompt', 'Interview', 'Orchestrator', 'CustomDomain'],
+  },
 ]
 
 export const safety = [
@@ -185,25 +204,7 @@ export const logos = [
 
 // From the Smarter pitch deck, woven into the page's own story (components/story/).
 
-// The project's two flagship products, on the cover. Each links to its card further down the page.
-export const products = [
-  {
-    icon: 'lucide:shield-check',
-    name: 'Smarter Proxy Service',
-    accent: 'amber',
-    text: 'Puts the AI applications you already run behind one checkpoint, with budgets, guardrails and a complete record.',
-    href: '#take-control',
-  },
-  {
-    icon: 'lucide:rocket',
-    name: 'Smarter App Builder',
-    accent: 'green',
-    text: 'Turns a conversation into a working AI application. Your people say what they need, and App Builder designs and builds it with them.',
-    href: '#what-you-build',
-  },
-]
-
-// The cover's highlights, under its products.
+// The cover's highlights, under its three words.
 export const highlights = [
   { icon: 'lucide:github', text: 'Free and open source' },
   { icon: 'lucide:server', text: 'Runs on your infrastructure' },
