@@ -1,30 +1,34 @@
 import { DOCS, PROXY_DOCS } from '@/common/constants'
 
-export const examples = [
+// Smarter App Builder: how a conversation with it becomes a working app, and what organizations ask
+// it for first.
+export const builderSteps = [
   {
-    icon: 'lucide:book-marked',
-    title: 'Policy assistant',
-    iconClass: 'bg-sky-500/20 text-sky-400',
-    text: 'Answers staff questions from your own handbooks and policies, and cites them.',
+    icon: 'lucide:message-circle',
+    title: 'You describe it',
+    text: 'Say what you need in your own words. App Builder asks who will use it, what they will ask, and what it must never do.',
   },
   {
-    icon: 'lucide:user-round-check',
-    title: 'Student or customer advisor',
-    iconClass: 'bg-emerald-500/20 text-emerald-400',
-    text: 'Lives on your website, under your own name and web address, in your colors.',
+    icon: 'lucide:file-text',
+    title: 'It writes the design',
+    text: 'Your requirements and decisions become a document in plain language, which you can read and change.',
   },
   {
-    icon: 'lucide:database',
-    title: 'Data assistant',
-    iconClass: 'bg-violet-500/20 text-violet-400',
-    text: 'Answers plain-English questions from approved databases and business systems.',
+    icon: 'lucide:boxes',
+    title: 'It builds the app',
+    text: 'It writes every part: the assistant, its data connections and its guardrails. Smarter checks each one.',
   },
   {
-    icon: 'lucide:search',
-    title: 'Research assistant',
-    iconClass: 'bg-amber-500/20 text-amber-400',
-    text: 'Searches the web and your sources, and shows where its answers came from.',
+    icon: 'lucide:circle-play',
+    title: 'You try it',
+    text: 'Once you agree, the app goes live on your platform. Come back any time to change it.',
   },
+]
+export const builderExamples = [
+  'Policy assistant',
+  'Student or customer advisor',
+  'Data assistant',
+  'Research assistant',
 ]
 
 export const safety = [
@@ -181,7 +185,25 @@ export const logos = [
 
 // From the Smarter pitch deck, woven into the page's own story (components/story/).
 
-// The cover's highlights, under its headline.
+// The project's two flagship products, on the cover. Each links to its card further down the page.
+export const products = [
+  {
+    icon: 'lucide:shield-check',
+    name: 'Smarter Proxy Service',
+    accent: 'amber',
+    text: 'Puts the AI applications you already run behind one checkpoint, with budgets, guardrails and a complete record.',
+    href: '#take-control',
+  },
+  {
+    icon: 'lucide:rocket',
+    name: 'Smarter App Builder',
+    accent: 'green',
+    text: 'Turns a conversation into a working AI application. Your people say what they need, and App Builder designs and builds it with them.',
+    href: '#what-you-build',
+  },
+]
+
+// The cover's highlights, under its products.
 export const highlights = [
   { icon: 'lucide:github', text: 'Free and open source' },
   { icon: 'lucide:server', text: 'Runs on your infrastructure' },

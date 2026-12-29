@@ -9,8 +9,9 @@ const Chapter = () => (
         Now build your own
       </h2>
       <p className="home-chapter-text">
-        Once your existing AI is under control, the same platform is where your people
-        learn, build and extend new applications.
+        Once your existing AI is under control, your people can build new applications on
+        the same platform. Smarter App Builder designs each one with them, in a
+        conversation.
       </p>
     </div>
   </section>
