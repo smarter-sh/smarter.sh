@@ -8,6 +8,8 @@ import {
   proxyControls,
   proxyProviders,
   proxyTeams,
+  builderSteps,
+  products,
 } from '@/app/pages/home/data'
 
 // The landing page, laid out as the web console's dashboard in its default light mode.
@@ -43,7 +45,7 @@ describe('home', () => {
     for (const title of [
       'Works with the AI and the platforms you already use',
       'Take control of the AI already running in your organization',
-      'Build AI without engineers',
+      'Smarter App Builder',
       'Assistants built on Smarter',
       'Safe by default, not by policy memo',
       'Free and open source, for everyone',
@@ -310,10 +312,40 @@ describe('home', () => {
       'https://docs.smarter.sh/smarter-resources/smarter-proxy.html'
     )
     // before the cards about building new applications
-    const build = screen.getByRole('region', { name: 'Build AI without engineers' })
+    const build = screen.getByRole('region', { name: 'Smarter App Builder' })
     expect(
       card.compareDocumentPosition(build) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()
+  })
+
+  test('the cover names the two flagship products, and links to their cards', () => {
+    renderHome()
+    const list = screen.getByRole('list', { name: 'Our two flagship products' })
+    const links = within(list).getAllByRole('link')
+    expect(links.map((link) => link.querySelector('b').textContent)).toEqual([
+      'Smarter Proxy Service',
+      'Smarter App Builder',
+    ])
+    links.forEach((link, idx) => {
+      expect(link).toHaveAttribute('href', products[idx].href)
+      expect(document.querySelector(products[idx].href)).toBeInTheDocument()
+    })
+  })
+
+  test('the App Builder card shows its steps in order, and links to its documentation', () => {
+    renderHome()
+    const card = screen.getByRole('region', { name: 'Smarter App Builder' })
+    expect(
+      within(card)
+        .getAllByRole('heading', { level: 3 })
+        .map((heading) => heading.textContent)
+    ).toEqual(builderSteps.map((step) => step.title))
+    expect(
+      within(card).getByRole('link', { name: 'Read about App Builder' })
+    ).toHaveAttribute(
+      'href',
+      'https://docs.smarter.sh/smarter-framework/smarter-app-builder.html'
+    )
   })
 
   test('a break separates taking control from the video and the cards about building', () => {
@@ -327,7 +359,7 @@ describe('home', () => {
     const follows = (a, b) =>
       Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
     expect(follows(control, chapter)).toBe(true)
-    for (const name of ['Learn. Build. Govern.', 'Build AI without engineers']) {
+    for (const name of ['Learn. Build. Govern.', 'Smarter App Builder']) {
       expect(follows(chapter, screen.getByRole('region', { name }))).toBe(true)
     }
   })

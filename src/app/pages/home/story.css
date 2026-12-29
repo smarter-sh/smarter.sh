@@ -256,12 +256,43 @@
 .home-dark .home-cover-tag span {
   margin-right: 0.35em;
 }
-.home-dark .home-cover-lead {
-  max-width: 34rem;
+/* the two flagship products, side by side, or one above the other on a phone */
+.home-dark .home-cover-products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
   margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 576px) {
+  .home-dark .home-cover-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.home-dark .home-cover-products a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--hs-line);
+  border-radius: 0.85rem;
   color: var(--hs-ink2);
-  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-size: 0.9rem;
   line-height: 1.45;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.home-dark .home-cover-products a:hover {
+  border-color: var(--home-c);
+}
+.home-dark .home-cover-products svg {
+  color: var(--home-c);
+}
+.home-dark .home-cover-products b {
+  color: var(--hs-ink);
+  font-size: 1.05rem;
 }
 .home-dark .home-cover-highlights {
   display: flex;

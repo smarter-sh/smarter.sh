@@ -16,6 +16,8 @@ export const QUICK_START = `${DOCS}/smarter-platform/installation/quick-start.ht
 // The Smarter Proxy Service: its documentation, and the blog's introduction to it for managers.
 export const PROXY_DOCS = `${DOCS}/smarter-resources/smarter-proxy.html`
 export const PROXY_GETTING_STARTED = `${BLOG}2026/12/09/getting-started-smarter-proxy/`
+// Smarter App Builder, the other flagship product: it designs and builds an AI application in a chat.
+export const APP_BUILDER_DOCS = `${DOCS}/smarter-framework/smarter-app-builder.html`
 export const COMMUNITY = `${GITHUB}/smarter/discussions`
 // The Smarter Project's Slack workspace, where the community talks in real time.
 export const SLACK =
