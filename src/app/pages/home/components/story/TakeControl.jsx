@@ -62,8 +62,8 @@ const Route = () => (
 )
 
 // The project's first message: the Smarter Proxy Service, which puts the AI applications that an
-// organization already runs under its control. It is step one; step two, building new ones, starts at the
-// break below it (Chapter.jsx).
+// organization already runs under its control. It is step one; step two, building new ones, is
+// the card below it (BuildYourOwn.jsx).
 const TakeControl = () => (
   <Panel
     id="take-control"
