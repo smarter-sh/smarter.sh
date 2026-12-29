@@ -55,7 +55,9 @@ this for every page that uses one. Add new pages there.
   (`components/story/`, `story.css`, scoped to `.home-dark`): the cover above the dashboard, and
   the dark cards for the Smarter Proxy Service (`TakeControl.jsx`), the video, Safe by default, the
   questions and the thirty days. The page's message has an order: take control of the AI that an
-  organization already runs, then build, then teach. A light band as wide as the window (`components/Chapter.jsx`)
+  organization already runs, then build, then teach. The first is the Smarter Proxy Service and the
+  second is Smarter App Builder (`WhatYouBuild` in `Governance.jsx`), the project's two flagship
+  products; the cover names both and links to their cards. A light band as wide as the window (`components/Chapter.jsx`)
   separates the first from the rest, and the video is below it. The dark cards' entrances and canvases
   start as each card scrolls into view (`motion.js`, `scenes.js`). Use that look only where the
   deck pictures a point the page already makes; the page's story and its cards stay. Jest has no

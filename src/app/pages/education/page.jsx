@@ -45,7 +45,7 @@ const Education = () => {
   return (
     <PageShell
       title="Education"
-      description="Teach AI by building it. Smarter gives universities, schools and training teams a free platform and 23 ready-to-teach course designs."
+      description="Teach AI by building it. Smarter gives universities, schools and training teams a free platform and 24 ready-to-teach course designs."
     >
       <PageHero
         accent="emerald"
@@ -55,7 +55,7 @@ const Education = () => {
         lead="Smarter began in a University of British Columbia classroom, where non-programmers needed to learn how AI really works. Today it is a free platform and a complete, open course catalog for universities, schools and corporate training teams."
       >
         <Button href={`${COURSES}/index.html`} icon="lucide:library">
-          Browse the 23 course designs
+          Browse the 24 course designs
         </Button>
         <Button href="#euclid" variant="secondary" icon="lucide:message-circle">
           Meet Euclid
