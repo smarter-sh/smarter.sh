@@ -1,3 +1,10 @@
+## [0.18.11](https://github.com/smarter-sh/smarter.sh/compare/v0.18.10...v0.18.11) (2026-12-29)
+
+
+### Bug Fixes
+
+* **home:** present the Proxy Service and App Builder as flagships ([#175](https://github.com/smarter-sh/smarter.sh/issues/175)) ([4b36da8](https://github.com/smarter-sh/smarter.sh/commit/4b36da8a0aa1c35d1dd9d5ecb24e94cf6c14edf1)), closes [#157](https://github.com/smarter-sh/smarter.sh/issues/157)
+
 ## [0.18.10](https://github.com/smarter-sh/smarter.sh/compare/v0.18.9...v0.18.10) (2026-12-25)
 
 
