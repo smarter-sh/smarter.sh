@@ -90,7 +90,7 @@ export const audiences = [
     icon: 'lucide:graduation-cap',
     title: 'Universities and schools',
     accent: 'emerald',
-    text: 'Teach AI by building it, with 23 free course designs, and give students and staff assistants that run on your own infrastructure.',
+    text: 'Teach AI by building it, with 24 free course designs, and give students and staff assistants that run on your own infrastructure.',
     href: '/education',
     linkText: 'Smarter for education',
   },
@@ -164,7 +164,7 @@ export const faqsData = [
   {
     question: 'How mature is it?',
     answer:
-      'Smarter has been open source since 2024 and is in teaching use at the University of British Columbia. It is pre-1.0, with semantic-versioned releases, automated tests with published coverage, monthly patched container images and full documentation. Single sign-on with SAML or OIDC providers, and automated provisioning on clouds other than AWS, need integration work today.',
+      'Smarter has been open source since 2024 and is in teaching use at the University of British Columbia. Version 1.0 was released in November 2026. The project has semantic-versioned releases, automated tests with published coverage, monthly patched container images and full documentation. Single sign-on with SAML or OIDC providers, and automated provisioning on clouds other than AWS, need integration work today.',
   },
 ]
 
