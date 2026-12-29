@@ -1,3 +1,10 @@
+## [0.18.12](https://github.com/smarter-sh/smarter.sh/compare/v0.18.11...v0.18.12) (2026-12-29)
+
+
+### Bug Fixes
+
+* **home:** move the video to the cover and redraw App Builder ([#176](https://github.com/smarter-sh/smarter.sh/issues/176)) ([4c7dc65](https://github.com/smarter-sh/smarter.sh/commit/4c7dc65b784b4cde608263201973291ca5def3b1)), closes [#157](https://github.com/smarter-sh/smarter.sh/issues/157)
+
 ## [0.18.11](https://github.com/smarter-sh/smarter.sh/compare/v0.18.10...v0.18.11) (2026-12-29)
 
 
