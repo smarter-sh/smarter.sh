@@ -8,8 +8,7 @@ import {
   proxyControls,
   proxyProviders,
   proxyTeams,
-  builderSteps,
-  products,
+  blockFamilies,
 } from '@/app/pages/home/data'
 
 // The landing page, laid out as the web console's dashboard in its default light mode.
@@ -45,7 +44,7 @@ describe('home', () => {
     for (const title of [
       'Works with the AI and the platforms you already use',
       'Take control of the AI already running in your organization',
-      'Smarter App Builder',
+      'Now build your own',
       'Assistants built on Smarter',
       'Safe by default, not by policy memo',
       'Free and open source, for everyone',
@@ -258,9 +257,6 @@ describe('home', () => {
   test('the cover pictures the platform: learn, build and govern', () => {
     renderHome()
     const cover = screen.getByRole('region', { name: 'The Smarter Project' })
-    expect(
-      within(cover).getByRole('img', { name: 'The Smarter loop: learn, build, govern' })
-    ).toBeInTheDocument()
     for (const word of ['Simple.', 'Fast.', 'Free.']) {
       expect(within(cover).getByText(word)).toBeInTheDocument()
     }
@@ -312,62 +308,52 @@ describe('home', () => {
       'https://docs.smarter.sh/smarter-resources/smarter-proxy.html'
     )
     // before the cards about building new applications
-    const build = screen.getByRole('region', { name: 'Smarter App Builder' })
+    const build = screen.getByRole('region', { name: 'Now build your own' })
     expect(
       card.compareDocumentPosition(build) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()
   })
 
-  test('the cover names the two flagship products, and links to their cards', () => {
+  test('the App Builder picture sets your application on the families of building blocks', () => {
     renderHome()
-    const list = screen.getByRole('list', { name: 'Our two flagship products' })
-    const links = within(list).getAllByRole('link')
-    expect(links.map((link) => link.querySelector('b').textContent)).toEqual([
-      'Smarter Proxy Service',
+    const section = screen.getByRole('region', { name: 'Now build your own' })
+    const names = [...section.querySelectorAll('.home-block-name')]
+    expect(names.map((name) => name.textContent)).toEqual([
       'Smarter App Builder',
+      ...blockFamilies.map((family) => family.name),
+      'Your app',
     ])
-    links.forEach((link, idx) => {
-      expect(link).toHaveAttribute('href', products[idx].href)
-      expect(document.querySelector(products[idx].href)).toBeInTheDocument()
-    })
-  })
-
-  test('the App Builder card shows its steps in order, and links to its documentation', () => {
-    renderHome()
-    const card = screen.getByRole('region', { name: 'Smarter App Builder' })
+    // SAMKinds, without its two deprecated names: the picture's words for screen readers list them
+    const kinds = blockFamilies.flatMap((family) => family.kinds)
+    expect(kinds).toHaveLength(30)
+    expect(new Set(kinds).size).toBe(30)
+    const caption = section.querySelector('figcaption')
+    for (const kind of kinds) expect(caption).toHaveTextContent(kind)
     expect(
-      within(card)
-        .getAllByRole('heading', { level: 3 })
-        .map((heading) => heading.textContent)
-    ).toEqual(builderSteps.map((step) => step.title))
-    expect(
-      within(card).getByRole('link', { name: 'Read about App Builder' })
+      within(section).getByRole('link', { name: 'Read about App Builder' })
     ).toHaveAttribute(
       'href',
       'https://docs.smarter.sh/smarter-framework/smarter-app-builder.html'
     )
   })
 
-  test('a break separates taking control from the video and the cards about building', () => {
+  test('building new applications is step two, after taking control', () => {
     renderHome()
-    const chapter = screen.getByRole('region', { name: 'Now build your own' })
-    expect(within(chapter).getByText('Step two')).toBeInTheDocument()
+    const build = screen.getByRole('region', { name: 'Now build your own' })
+    expect(within(build).getByText('Step two')).toBeInTheDocument()
     const control = screen.getByRole('region', {
       name: 'Take control of the AI already running in your organization',
     })
     expect(within(control).getByText('Step one')).toBeInTheDocument()
-    const follows = (a, b) =>
-      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
-    expect(follows(control, chapter)).toBe(true)
-    for (const name of ['Learn. Build. Govern.', 'Smarter App Builder']) {
-      expect(follows(chapter, screen.getByRole('region', { name }))).toBe(true)
-    }
+    expect(
+      control.compareDocumentPosition(build) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
   })
 
-  test('the explainer video plays from YouTube, lazily and without cookies', () => {
+  test('the explainer video is in the cover, lazy and without cookies', () => {
     renderHome()
-    const card = screen.getByRole('region', { name: 'Learn. Build. Govern.' })
-    const player = within(card).getByTitle('The Smarter Project, in five minutes')
+    const cover = screen.getByRole('region', { name: 'The Smarter Project' })
+    const player = within(cover).getByTitle('The Smarter Project, in five minutes')
     expect(player).toHaveAttribute(
       'src',
       'https://www.youtube-nocookie.com/embed/u82i4m7a6VQ'

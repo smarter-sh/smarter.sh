@@ -214,7 +214,7 @@
   content: '';
 }
 
-/* a dark screen: the canvases, the code, the terminal and the record */
+/* a dark screen: the record */
 .home-dark .home-screen {
   overflow: hidden;
   border: 1px solid var(--hs-line);
@@ -222,7 +222,7 @@
   background: var(--hs-screen);
 }
 
-/* the cover: the headline and its buttons, and the loop */
+/* the cover: the headline and its buttons, and the video */
 .home-cover {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -255,44 +255,6 @@
 }
 .home-dark .home-cover-tag span {
   margin-right: 0.35em;
-}
-/* the two flagship products, side by side, or one above the other on a phone */
-.home-dark .home-cover-products {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 576px) {
-  .home-dark .home-cover-products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.home-dark .home-cover-products a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  height: 100%;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--hs-line);
-  border-radius: 0.85rem;
-  color: var(--hs-ink2);
-  font-size: 0.9rem;
-  line-height: 1.45;
-  text-decoration: none;
-  transition: border-color 0.15s ease;
-}
-.home-dark .home-cover-products a:hover {
-  border-color: var(--home-c);
-}
-.home-dark .home-cover-products svg {
-  color: var(--home-c);
-}
-.home-dark .home-cover-products b {
-  color: var(--hs-ink);
-  font-size: 1.05rem;
 }
 .home-dark .home-cover-highlights {
   display: flex;
@@ -366,25 +328,21 @@
 .home-dark-btn-slack:hover {
   background: #611f69;
 }
-.home-loop {
-  display: block;
-  width: 100%;
-  height: clamp(15rem, 36vw, 28rem);
-}
 /* the dashboard below the cover needs no room for the navigation bar */
 .console-dashboard.home-after-cover {
   padding-top: 2.5rem;
 }
 
-/* Smarter in five minutes: the explainer video, 16:9 at every width */
+/* the explainer video, on the right of the cover, 16:9 at every width */
 .home-dark .home-video {
   position: relative;
   width: 100%;
-  max-width: 60rem;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 0.75rem;
+  border: 1px solid var(--hs-rule);
+  border-radius: 0.85rem;
   background: #000;
+  box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.45);
 }
 .home-dark .home-video iframe {
   position: absolute;
@@ -523,6 +481,99 @@
   margin: 0;
   font-size: 1.05rem;
   font-weight: 600;
+}
+
+/* build your own: the words and the button on the left, the picture (BuildingBlocks.jsx) on the
+   right; on a phone, the picture is between them */
+.home-dark .home-a-plain {
+  --home-c: var(--hs-ink2);
+}
+.home-build {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.home-dark .home-blocks {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0.5rem auto 2rem;
+}
+.home-dark .home-blocks svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+@media (min-width: 992px) {
+  .home-build {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 4rem;
+  }
+  .home-build .home-dark-head {
+    grid-row: 2;
+  }
+  .home-build .home-cover-buttons {
+    grid-row: 3;
+  }
+  .home-dark .home-build .home-blocks {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    margin: 1rem auto;
+  }
+}
+.home-dark .home-block-tile {
+  fill: var(--hs-card);
+  stroke: var(--home-c);
+  stroke-opacity: 0.3;
+}
+.home-dark .home-block-stud {
+  fill: var(--home-c);
+}
+.home-dark .home-block-name {
+  fill: var(--hs-ink);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.home-dark .home-blocks-builder,
+.home-dark .home-blocks-app {
+  fill: var(--hs-card2);
+  stroke: var(--hs-amber);
+  stroke-width: 2px;
+}
+.home-dark .home-blocks-app {
+  stroke: var(--hs-green);
+}
+.home-dark .home-blocks-builder-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+/* the crane's line, in the brand's orange */
+.home-dark .home-blocks-line {
+  fill: none;
+  stroke: #fb923c;
+  stroke-width: 5px;
+  filter: drop-shadow(0 0 8px rgba(249, 140, 22, 0.7));
+}
+/* the pyramid goes up block by block, then the line comes down with the application */
+.home-dark .home-blocks-drop {
+  opacity: 0;
+  transform: translateY(-1.5rem);
+}
+.home-dark .home-blocks-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.home-dark.is-on .home-blocks-drop {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s ease calc(var(--i) * 130ms + 0.2s),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 130ms + 0.2s);
+}
+.home-dark.is-on .home-blocks-line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.6s ease 0.9s;
 }
 
 /* safe by default: the pipeline, the record, and the four controls */
@@ -916,13 +967,16 @@
 @media (prefers-reduced-motion: reduce) {
   .home-dark .home-rise,
   .home-dark .home-cover-title span,
-  .home-dark .home-cover-tag span {
+  .home-dark .home-cover-tag span,
+  .home-dark .home-blocks-drop {
     opacity: 1;
     transform: none;
   }
   .home-dark.is-on .home-rise,
   .home-dark.is-on .home-cover-title span,
   .home-dark.is-on .home-cover-tag span,
+  .home-dark.is-on .home-blocks-drop,
+  .home-dark.is-on .home-blocks-line,
   .home-dark.is-on .home-days-fill,
   .home-dark.is-on .home-days-bar u {
     transition: none;
