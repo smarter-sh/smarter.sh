@@ -4,12 +4,11 @@ import ProxyRoute from './ProxyRoute'
 
 // The project's first message: the Smarter Proxy Service, which puts the AI applications that an
 // organization already runs under its control. It is step one; step two, building new ones, is
-// the card below it (BuildYourOwn.jsx), laid out the same way. It only says what the Proxy is, for
+// the next tab (Steps.jsx, BuildYourOwn.jsx), laid out the same way. It only says what the Proxy is, for
 // someone on their first visit: one sentence, one picture and one button. The details are in the docs.
-const TakeControl = () => (
+const TakeControl = ({ active }) => (
   <Panel
-    id="take-control"
-    kicker="Step one"
+    active={active}
     title="Take control of the AI already running in your organization"
     subtitle="Smarter Proxy Service sits between your applications and the AI they use, so you control it all from one place."
     innerClassName="home-build"

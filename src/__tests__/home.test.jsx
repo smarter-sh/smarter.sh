@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
@@ -20,6 +20,15 @@ const renderHome = () =>
       </MemoryRouter>
     </HelmetProvider>
   )
+
+// the three steps are the tabs of one window, and the assistants are tabs of another
+const stepTab = (name) => screen.getByRole('tab', { name })
+const openStep = (name) => {
+  fireEvent.click(stepTab(name))
+  return within(screen.getByRole('tabpanel', { name })).getByRole('region')
+}
+const tryIt = () =>
+  within(screen.getByRole('region', { name: 'Assistants built on Smarter' }))
 
 beforeEach(() => {
   // the chatbots don't answer in tests: every page shows their previews.
@@ -44,8 +53,6 @@ describe('home', () => {
     for (const title of [
       'Works with the AI and the platforms you already use',
       'Take control of the AI already running in your organization',
-      'Empower your team to build their own solutions',
-      'Circle the wagons with your own infrastructure',
       'Assistants built on Smarter',
       'Safe by default, not by policy memo',
       'Free and open source, for everyone',
@@ -78,7 +85,11 @@ describe('home', () => {
   test("switches between the assistants' chats", async () => {
     const user = userEvent.setup()
     renderHome()
-    expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
+    expect(
+      tryIt()
+        .getAllByRole('tab')
+        .map((tab) => tab.textContent)
+    ).toEqual([
       'Weather · Extensions',
       'Euclid · Education',
       'SDK Guide · Developers',
@@ -148,7 +159,7 @@ describe('home', () => {
     const user = userEvent.setup()
     renderHome()
     // only the first assistant's panel is mounted at first
-    expect(screen.getAllByRole('tabpanel', { hidden: true })).toHaveLength(1)
+    expect(tryIt().getAllByRole('tabpanel', { hidden: true })).toHaveLength(1)
     const weather = screen.getByRole('tabpanel', { name: /Weather/ })
     const weatherChat = await screen.findByTestId('chat-live-weather')
     // open its box, to see that it stays open
@@ -166,13 +177,13 @@ describe('home', () => {
     ).toHaveAttribute('aria-expanded', 'true')
     // one config request for each assistant shown, none when coming back
     expect(configFetches()).toHaveLength(2)
-    expect(screen.getAllByRole('tabpanel', { hidden: true })).toHaveLength(2)
+    expect(tryIt().getAllByRole('tabpanel', { hidden: true })).toHaveLength(2)
   })
 
   test('the arrow keys move between the tabs', async () => {
     const user = userEvent.setup()
     renderHome()
-    const tabs = screen.getAllByRole('tab')
+    const tabs = tryIt().getAllByRole('tab')
     expect(tabs[0]).toHaveAttribute('aria-controls', 'try-it-panel-weather')
     expect(tabs[1]).toHaveAttribute('tabindex', '-1')
     tabs[0].focus()
@@ -224,7 +235,7 @@ describe('home', () => {
     const user = userEvent.setup()
     renderHome()
     const names = new Set()
-    for (const tab of screen.getAllByRole('tab')) {
+    for (const tab of tryIt().getAllByRole('tab')) {
       await user.click(tab)
       const panel = document.getElementById(tab.getAttribute('aria-controls'))
       const chat = await within(panel).findByTestId(/^chat-live-/)
@@ -280,7 +291,7 @@ describe('home', () => {
     const card = screen.getByRole('region', {
       name: 'Take control of the AI already running in your organization',
     })
-    expect(card).toHaveAttribute('id', 'take-control')
+    expect(card.closest('#take-control')).not.toBeNull()
     for (const [list, items] of [
       ['Your applications', proxyTeams],
       ['Your AI providers', proxyProviders],
@@ -304,20 +315,11 @@ describe('home', () => {
       'href',
       'https://docs.smarter.sh/smarter-resources/smarter-proxy.html'
     )
-    // before the cards about building new applications
-    const build = screen.getByRole('region', {
-      name: 'Empower your team to build their own solutions',
-    })
-    expect(
-      card.compareDocumentPosition(build) & Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy()
   })
 
   test('the App Builder picture sets your application on the families of building blocks', () => {
     renderHome()
-    const section = screen.getByRole('region', {
-      name: 'Empower your team to build their own solutions',
-    })
+    const section = openStep('Step 2')
     const names = [...section.querySelectorAll('.home-block-name')]
     expect(names.map((name) => name.textContent)).toEqual([
       'Smarter App Builder',
@@ -338,27 +340,51 @@ describe('home', () => {
     )
   })
 
-  test('building new applications is step two, after taking control', () => {
+  test('the three steps are tabs, and the first is open', () => {
     renderHome()
-    const build = screen.getByRole('region', {
-      name: 'Empower your team to build their own solutions',
-    })
-    expect(within(build).getByText('Step two')).toBeInTheDocument()
-    const control = screen.getByRole('region', {
-      name: 'Take control of the AI already running in your organization',
-    })
-    expect(within(control).getByText('Step one')).toBeInTheDocument()
-    expect(
-      control.compareDocumentPosition(build) & Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy()
+    const list = screen.getByRole('tablist', { name: 'Smarter in three steps' })
+    const tabs = within(list).getAllByRole('tab')
+    expect(tabs.map((tab) => tab.textContent)).toEqual(['Step 1', 'Step 2', 'Step 3'])
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true')
+    for (const [name, title] of [
+      ['Step 1', 'Take control of the AI already running in your organization'],
+      ['Step 2', 'Empower your team to build their own solutions'],
+      ['Step 3', 'Circle the wagons with your own infrastructure'],
+    ]) {
+      expect(openStep(name)).toHaveAccessibleName(title)
+    }
+    // the arrow keys move between them, and around the end
+    tabs[2].focus()
+    fireEvent.keyDown(tabs[2], { key: 'ArrowRight' })
+    expect(tabs[0]).toHaveFocus()
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true')
+  })
+
+  test('the steps advance on a timer, until the visitor pauses it or chooses one', () => {
+    renderHome()
+    const timer = () => document.querySelector('.home-steps-timer')
+    for (const next of ['Step 2', 'Step 3', 'Step 1']) {
+      fireEvent.animationEnd(timer())
+      expect(stepTab(next)).toHaveAttribute('aria-selected', 'true')
+      expect(stepTab(next)).toContainElement(timer())
+    }
+    // it waits while the visitor points at a step
+    const panel = screen.getByRole('tabpanel', { name: 'Step 1' })
+    fireEvent.pointerEnter(panel.parentElement)
+    expect(timer()).toHaveClass('is-waiting')
+    fireEvent.pointerLeave(panel.parentElement)
+    expect(timer()).not.toHaveClass('is-waiting')
+    fireEvent.click(screen.getByRole('button', { name: 'Pause the steps' }))
+    expect(timer()).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Play the steps' }))
+    expect(timer()).not.toBeNull()
+    fireEvent.click(stepTab('Step 3'))
+    expect(timer()).toBeNull()
   })
 
   test('self-hosting is step three: Smarter does the hard jobs, on your infrastructure', () => {
     renderHome()
-    const card = screen.getByRole('region', {
-      name: 'Circle the wagons with your own infrastructure',
-    })
-    expect(within(card).getByText('Step three')).toBeInTheDocument()
+    const card = openStep('Step 3')
     const labels = [...card.querySelectorAll('svg text')]
     expect(labels.map((label) => label.textContent)).toEqual([
       'Smarter',
@@ -371,12 +397,6 @@ describe('home', () => {
       'href',
       'https://docs.smarter.sh/smarter-resources/smarter-llmhost.html'
     )
-    const build = screen.getByRole('region', {
-      name: 'Empower your team to build their own solutions',
-    })
-    expect(
-      build.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy()
   })
 
   test('the explainer video is in the cover, lazy and without cookies', () => {
