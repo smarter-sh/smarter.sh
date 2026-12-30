@@ -352,6 +352,114 @@
   border: 0;
 }
 
+/* the three steps, as the tabs of one window (Steps.jsx) */
+.home-steps {
+  border-radius: 0.75rem;
+  background: var(--hs-screen);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+  /* the navigation bar covers the top of the window */
+  scroll-margin-top: 7rem;
+}
+.home-dark .home-steps-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem 0;
+}
+.home-dark .home-steps-tabs {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+}
+.home-dark .home-steps-tab {
+  position: relative;
+  flex: 1;
+  max-width: 13rem;
+  padding: 0.85rem 0.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.6rem 0.6rem 0 0;
+  background: none;
+  color: var(--hs-ink3);
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.home-dark .home-steps-tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--hs-ink);
+}
+.home-dark .home-steps-tab[aria-selected='true'] {
+  background: #211f24;
+  color: var(--home-c);
+}
+.home-dark .home-steps-tab::before,
+.home-dark .home-steps-timer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--home-c);
+}
+.home-dark .home-steps-tab[aria-selected='true']::before {
+  content: '';
+}
+/* while the timer runs, the line starts faint and fills up */
+.home-dark .home-steps-tab[aria-selected='true']:has(.home-steps-timer)::before {
+  opacity: 0.25;
+}
+.home-dark .home-steps-timer {
+  transform-origin: left;
+  animation: home-steps-timer 9s linear both;
+}
+.home-dark .home-steps-timer.is-waiting {
+  animation-play-state: paused;
+}
+@keyframes home-steps-timer {
+  from {
+    transform: scaleX(0);
+  }
+}
+.home-dark .home-steps-play {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--hs-ink3);
+  place-items: center;
+}
+.home-dark .home-steps-play:hover {
+  color: var(--hs-ink);
+}
+.home-dark .home-steps-tab:focus-visible,
+.home-dark .home-steps-play:focus-visible {
+  outline: 2px solid var(--hs-amber);
+  outline-offset: -3px;
+}
+.home-steps-panels {
+  display: grid;
+}
+.home-steps-panels > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+/* Bootstrap takes hidden elements out of the layout: these keep their room, unseen */
+.home-dark .home-steps-panels > div[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+.home-steps-panels .home-dark-card {
+  border-radius: 0;
+  box-shadow: none;
+}
+
 /* the three steps: the words and the button on the left, the picture
    (ProxyRoute.jsx, BuildingBlocks.jsx, OwnInfrastructure.jsx) on the right; on a phone, the picture is between them */
 .home-dark .home-a-purple {
