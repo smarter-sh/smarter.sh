@@ -9,8 +9,8 @@ const BuildYourOwn = () => (
   <Panel
     id="what-you-build"
     kicker="Step two"
-    title="Now build your own"
-    subtitle="Tell Smarter App Builder what you need. It chooses the building blocks, puts them together, and sets your application on top."
+    title="Empower your team to build their own solutions"
+    subtitle="Tell Smarter App Builder what you need. It chooses the architectural building blocks, configures them, and brings your app to life."
     innerClassName="home-build"
   >
     <BuildingBlocks />

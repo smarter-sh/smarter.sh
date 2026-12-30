@@ -1,4 +1,4 @@
-import { DOCS, PROXY_DOCS } from '@/common/constants'
+import { DOCS } from '@/common/constants'
 
 // Smarter's building blocks: every kind of resource that a manifest can declare, by family, from the
 // foundation up. They are the members of SAMKinds, without the two deprecated names (Plugin and
@@ -211,42 +211,21 @@ export const highlights = [
   { icon: 'lucide:graduation-cap', text: 'In teaching use at UBC' },
 ]
 
-// The Smarter Proxy Service: the applications on one side of it, the providers on the other, and what
-// an organization controls because every request passes through it.
+// The Smarter Proxy Service: three applications on one side of it and three providers on the other,
+// enough to make the point in its picture (ProxyRoute.jsx).
 export const proxyTeams = [
-  { icon: 'lucide:megaphone', name: 'Marketing', accent: 'amber' },
-  { icon: 'lucide:headset', name: 'Customer support', accent: 'green' },
-  { icon: 'lucide:landmark', name: 'Finance', accent: 'purple' },
-  { icon: 'lucide:code-xml', name: 'Engineering', accent: 'blue' },
+  { name: 'Marketing', accent: 'purple' },
+  { name: 'Support', accent: 'green' },
+  { name: 'Finance', accent: 'blue' },
 ]
 export const proxyProviders = [
-  { icon: 'simple-icons:openai', name: 'OpenAI' },
-  { icon: 'simple-icons:anthropic', name: 'Anthropic' },
-  { icon: 'simple-icons:googlegemini', name: 'Google Gemini' },
-  { icon: 'lucide:server', name: 'Self-hosted models' },
+  { name: 'OpenAI', accent: 'plain' },
+  { name: 'Anthropic', accent: 'plain' },
+  { name: 'Hugging Face', accent: 'plain' },
 ]
-export const proxyControls = [
-  {
-    title: 'Provider keys stay in Smarter',
-    text: 'Each team or application gets a Smarter key of its own, which you can limit, expire or revoke.',
-    href: `${PROXY_DOCS}#authentication`,
-  },
-  {
-    title: 'Budgets that stop spending',
-    text: 'Cap any team, person or key, in dollars or tokens. At the limit, requests are refused.',
-    href: `${PROXY_DOCS}#usage-and-budgets`,
-  },
-  {
-    title: 'One set of guardrails',
-    text: 'The rules you choose screen prompts on the way out and answers on the way back, for every provider.',
-    href: `${PROXY_DOCS}#guardrails`,
-  },
-  {
-    title: 'An audit trail',
-    text: 'Who sent each request, when, to which model and what it cost, including the ones refused.',
-    href: `${PROXY_DOCS}#the-journal`,
-  },
-]
+
+// What running an open-weight model takes, which Smarter does for you (OwnInfrastructure.jsx).
+export const hostingJobs = ['Servers', 'Software', 'AI model']
 
 // One message's way through Smarter, and the record it leaves: a question that passes, then one
 // that a guardrail stops.

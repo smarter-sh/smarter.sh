@@ -13,11 +13,12 @@ export const OPENAPI_DOCS = 'https://ubc.smarter.sh/docs/openapi/'
 // The Smarter Project MCP server of the same platform, which answers questions about Smarter from its code and docs.
 export const SMARTER_PROJECT_MCP = 'https://ubc.smarter.sh/api/v1/mcp/smarter-project/'
 export const QUICK_START = `${DOCS}/smarter-platform/installation/quick-start.html`
-// The Smarter Proxy Service: its documentation, and the blog's introduction to it for managers.
+// The Smarter Proxy Service's documentation.
 export const PROXY_DOCS = `${DOCS}/smarter-resources/smarter-proxy.html`
-export const PROXY_GETTING_STARTED = `${BLOG}2026/12/09/getting-started-smarter-proxy/`
 // Smarter App Builder, the other flagship product: it designs and builds an AI application in a chat.
 export const APP_BUILDER_DOCS = `${DOCS}/smarter-framework/smarter-app-builder.html`
+// Self-hosted, open-weight models: the LLMHost resource.
+export const LLMHOST_DOCS = `${DOCS}/smarter-resources/smarter-llmhost.html`
 export const COMMUNITY = `${GITHUB}/smarter/discussions`
 // The Smarter Project's Slack workspace, where the community talks in real time.
 export const SLACK =
