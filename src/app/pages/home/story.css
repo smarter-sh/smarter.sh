@@ -352,139 +352,11 @@
   border: 0;
 }
 
-/* take control: the route from the applications, through the proxy, to the providers, the four
-   controls, and where to go next. Top to bottom on a phone, side by side from 992px. */
+/* the three steps: the words and the button on the left, the picture
+   (ProxyRoute.jsx, BuildingBlocks.jsx, OwnInfrastructure.jsx) on the right; on a phone, the picture is between them */
 .home-dark .home-a-purple {
   --home-c: var(--hs-purple);
 }
-.home-dark .home-route {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-}
-.home-dark .home-route ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.home-dark .home-route li {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--hs-line);
-  border-radius: 0.7rem;
-  background: var(--hs-card);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.home-dark .home-route li svg {
-  flex: none;
-  color: var(--home-c, var(--hs-ink2));
-}
-.home-dark .home-route-proxy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem 1.25rem;
-  border: 2px solid var(--hs-amber);
-  border-radius: 1rem;
-  background: var(--hs-card2);
-  text-align: center;
-}
-.home-dark .home-route-proxy svg {
-  color: var(--hs-amber);
-}
-.home-dark .home-route-proxy b {
-  margin-top: 0.6rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.home-dark .home-route-proxy span {
-  margin-top: 0.35rem;
-  color: var(--hs-ink2);
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-.home-dark .home-route-lines {
-  display: none;
-}
-@media (min-width: 992px) {
-  .home-dark .home-route {
-    grid-template-columns:
-      minmax(0, 1fr) minmax(3rem, 0.55fr) minmax(0, 1.15fr) minmax(3rem, 0.55fr)
-      minmax(0, 1fr);
-    gap: 0;
-    align-items: stretch;
-    padding-top: 1.75rem;
-  }
-  .home-dark .home-route > div {
-    position: relative;
-  }
-  /* above the columns, so that the lines meet the rows' middles */
-  .home-dark .home-route .home-dark-label {
-    position: absolute;
-    top: -1.75rem;
-    margin: 0;
-  }
-  .home-dark .home-route ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .home-dark .home-route-proxy {
-    align-self: center;
-  }
-  .home-dark .home-route-lines {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-  }
-  .home-dark .home-route-lines path {
-    fill: none;
-    stroke: var(--home-c);
-    stroke-opacity: 0.35;
-    stroke-width: 2px;
-    vector-effect: non-scaling-stroke;
-  }
-  .home-dark .home-route-lines path.home-route-flow {
-    stroke-dasharray: 6 42;
-    stroke-linecap: round;
-    stroke-opacity: 1;
-    stroke-width: 3px;
-    animation: home-route-flow 2.4s linear infinite;
-  }
-}
-@keyframes home-route-flow {
-  to {
-    stroke-dashoffset: -96;
-  }
-}
-.home-dark .home-control-next {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-top: 1.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--hs-line);
-}
-.home-dark .home-control-next p {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-/* build your own: the words and the button on the left, the picture (BuildingBlocks.jsx) on the
-   right; on a phone, the picture is between them */
 .home-dark .home-a-plain {
   --home-c: var(--hs-ink2);
 }
@@ -574,6 +446,71 @@
 .home-dark.is-on .home-blocks-line {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 0.6s ease 0.9s;
+}
+
+/* the Proxy's lines: requests flow down each one, from the applications to the providers. The
+   animation moves by one dash and its gap (10 + 14), so that it loops without a jump. */
+.home-dark .home-flow {
+  opacity: 0;
+}
+.home-dark.is-on .home-flow {
+  opacity: 1;
+  transition: opacity 0.6s ease 0.9s;
+}
+.home-dark .home-flow path {
+  fill: none;
+  stroke: var(--home-c);
+  stroke-width: 5px;
+}
+.home-dark .home-flow path.home-flow-path {
+  stroke-opacity: 0.22;
+}
+.home-dark .home-flow path.home-flow-requests {
+  stroke-dasharray: 10 14;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px var(--home-c)) drop-shadow(0 0 9px var(--home-c));
+  animation: home-flow 0.9s linear infinite;
+}
+@keyframes home-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* self-hosting: the wagons circle your infrastructure, moving by one wagon and its gap (7 + 3) so
+   that the loop doesn't jump, and each job is checked off after its line arrives */
+.home-dark .home-wagons {
+  fill: rgba(61, 214, 140, 0.05);
+  stroke: var(--hs-green);
+  stroke-width: 5px;
+  stroke-dasharray: 7 3;
+  filter: drop-shadow(0 0 6px rgba(61, 214, 140, 0.6));
+  animation: home-wagons 3s linear infinite;
+}
+@keyframes home-wagons {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+.home-dark .home-wagons-name {
+  fill: var(--hs-green);
+}
+.home-dark .home-job-done {
+  opacity: 0;
+}
+.home-dark.is-on .home-job-done {
+  opacity: 1;
+  transition: opacity 0.4s ease calc(var(--i) * 350ms + 1.5s);
+}
+.home-dark .home-job-done circle {
+  fill: var(--hs-green);
+}
+.home-dark .home-job-done path {
+  fill: none;
+  stroke: #16171d;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* safe by default: the pipeline, the record, and the four controls */
@@ -968,7 +905,9 @@
   .home-dark .home-rise,
   .home-dark .home-cover-title span,
   .home-dark .home-cover-tag span,
-  .home-dark .home-blocks-drop {
+  .home-dark .home-blocks-drop,
+  .home-dark .home-flow,
+  .home-dark .home-job-done {
     opacity: 1;
     transform: none;
   }
@@ -977,11 +916,14 @@
   .home-dark.is-on .home-cover-tag span,
   .home-dark.is-on .home-blocks-drop,
   .home-dark.is-on .home-blocks-line,
+  .home-dark.is-on .home-flow,
+  .home-dark.is-on .home-job-done,
   .home-dark.is-on .home-days-fill,
   .home-dark.is-on .home-days-bar u {
     transition: none;
   }
-  .home-dark .home-route-lines path.home-route-flow,
+  .home-dark .home-flow path.home-flow-requests,
+  .home-dark .home-wagons,
   .home-dark .home-pipe-nodes li.is-blocked,
   .home-dark .home-faq-answer,
   .home-dark .home-log li {
