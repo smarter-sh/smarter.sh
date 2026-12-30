@@ -6,6 +6,7 @@ import {
 import PageShell from '@/components/site/PageShell'
 import { ConsoleDashboard } from '@/components/site/ConsoleCard'
 import Cover from './components/story/Cover'
+import SelfHost from './components/story/SelfHost'
 import TakeControl from './components/story/TakeControl'
 import BuildYourOwn from './components/story/BuildYourOwn'
 import { WorksWith } from './components/Story'
@@ -23,7 +24,8 @@ import './story.css'
 // console's own widgets (@smarter.sh/ui-widgets) where the story calls for them. Below the cover, as
 // below the console's title, is the fact of the day: the same Did you know? fact that the console
 // shows today, then the Smarter Proxy Service, the project's first message, and
-// below it the second one, building new applications with Smarter App Builder. The cards after it show the solution at work, then the project itself. Where the deck
+// below it the second one, building new applications with Smarter App Builder, and the third, running
+// open-weight models on your own infrastructure. The cards after them show the solution at work, then the project itself. Where the deck
 // pictures a point the page makes, the card is a dark one in the deck's look (components/story/,
 // story.css).
 const Home = () => {
@@ -42,6 +44,10 @@ const Home = () => {
           {/* then new applications, which App Builder makes from Smarter's building blocks */}
           <div className="col-12">
             <BuildYourOwn />
+          </div>
+          {/* then the AI models themselves, on the organization's own infrastructure */}
+          <div className="col-12">
+            <SelfHost />
           </div>
           {/* how people learn to, then the solution at work */}
           <InstructorsWidget className="col-12" />

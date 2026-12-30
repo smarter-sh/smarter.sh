@@ -5,10 +5,10 @@ import { HelmetProvider } from 'react-helmet-async'
 import Home from '@/app/pages/home/page'
 import {
   faqsData,
-  proxyControls,
   proxyProviders,
   proxyTeams,
   blockFamilies,
+  hostingJobs,
 } from '@/app/pages/home/data'
 
 // The landing page, laid out as the web console's dashboard in its default light mode.
@@ -44,7 +44,8 @@ describe('home', () => {
     for (const title of [
       'Works with the AI and the platforms you already use',
       'Take control of the AI already running in your organization',
-      'Now build your own',
+      'Empower your team to build their own solutions',
+      'Circle the wagons with your own infrastructure',
       'Assistants built on Smarter',
       'Safe by default, not by policy memo',
       'Free and open source, for everyone',
@@ -289,26 +290,24 @@ describe('home', () => {
         .map((item) => item.textContent)
       expect(names).toEqual(items.map((item) => item.name))
     }
-    for (const { title, href } of proxyControls) {
-      expect(within(card).getByRole('link', { name: title })).toHaveAttribute(
-        'href',
-        href
-      )
-    }
-    expect(
-      within(card).getByRole('link', { name: 'Get started with the Proxy' })
-    ).toHaveAttribute(
-      'href',
-      'https://blog.smarter.sh/2026/12/09/getting-started-smarter-proxy/'
-    )
-    expect(
-      within(card).getByRole('link', { name: 'Read the documentation' })
-    ).toHaveAttribute(
+    // the picture says as little as App Builder's: the names, the proxy, and nothing else
+    const labels = [...card.querySelectorAll('.home-blocks svg text')]
+    expect(labels.map((label) => label.textContent)).toEqual([
+      ...proxyTeams.map((team) => team.name),
+      'Smarter Proxy Service',
+      ...proxyProviders.map((provider) => provider.name),
+    ])
+    // one button, to the docs, which have the details
+    const links = within(card).getAllByRole('link')
+    expect(links.map((link) => link.textContent)).toEqual(['Read about the Proxy'])
+    expect(links[0]).toHaveAttribute(
       'href',
       'https://docs.smarter.sh/smarter-resources/smarter-proxy.html'
     )
     // before the cards about building new applications
-    const build = screen.getByRole('region', { name: 'Now build your own' })
+    const build = screen.getByRole('region', {
+      name: 'Empower your team to build their own solutions',
+    })
     expect(
       card.compareDocumentPosition(build) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()
@@ -316,7 +315,9 @@ describe('home', () => {
 
   test('the App Builder picture sets your application on the families of building blocks', () => {
     renderHome()
-    const section = screen.getByRole('region', { name: 'Now build your own' })
+    const section = screen.getByRole('region', {
+      name: 'Empower your team to build their own solutions',
+    })
     const names = [...section.querySelectorAll('.home-block-name')]
     expect(names.map((name) => name.textContent)).toEqual([
       'Smarter App Builder',
@@ -339,7 +340,9 @@ describe('home', () => {
 
   test('building new applications is step two, after taking control', () => {
     renderHome()
-    const build = screen.getByRole('region', { name: 'Now build your own' })
+    const build = screen.getByRole('region', {
+      name: 'Empower your team to build their own solutions',
+    })
     expect(within(build).getByText('Step two')).toBeInTheDocument()
     const control = screen.getByRole('region', {
       name: 'Take control of the AI already running in your organization',
@@ -347,6 +350,32 @@ describe('home', () => {
     expect(within(control).getByText('Step one')).toBeInTheDocument()
     expect(
       control.compareDocumentPosition(build) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+  })
+
+  test('self-hosting is step three: Smarter does the hard jobs, on your infrastructure', () => {
+    renderHome()
+    const card = screen.getByRole('region', {
+      name: 'Circle the wagons with your own infrastructure',
+    })
+    expect(within(card).getByText('Step three')).toBeInTheDocument()
+    const labels = [...card.querySelectorAll('svg text')]
+    expect(labels.map((label) => label.textContent)).toEqual([
+      'Smarter',
+      ...hostingJobs,
+      'Your infrastructure',
+    ])
+    expect(
+      within(card).getByRole('link', { name: 'Read about self-hosting' })
+    ).toHaveAttribute(
+      'href',
+      'https://docs.smarter.sh/smarter-resources/smarter-llmhost.html'
+    )
+    const build = screen.getByRole('region', {
+      name: 'Empower your team to build their own solutions',
+    })
+    expect(
+      build.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()
   })
 

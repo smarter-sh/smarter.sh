@@ -55,8 +55,12 @@ this for every page that uses one. Add new pages there.
   (`components/story/`, `story.css`, scoped to `.home-dark`): the cover above the dashboard, and
   the dark cards for the Smarter Proxy Service (`TakeControl.jsx`), App Builder, Safe by default, the questions and
   the thirty days. The explainer video is on the cover's right (`Video.jsx`). The page's message has an
-  order: take control of the AI that an organization already runs, then build, then teach. The first is
+  order: take control of the AI that an organization already runs, then build, then self-host, then teach. The first is
   the Smarter Proxy Service and the second is Smarter App Builder, the project's two flagship products.
+  The Proxy's SVG picture (`ProxyRoute.jsx`) is drawn like App Builder's, with the same few plain boxes: keep
+  both that simple, without icons or small print. The three step cards are laid out alike too: one or two short
+  sentences, the picture and one button to the docs, which is where the details belong.
+  The third step (`SelfHost.jsx`, with `OwnInfrastructure.jsx`) is running open-weight models, Smarter's `LLMHost`.
   App Builder's card (`BuildYourOwn.jsx`) has an SVG picture (`BuildingBlocks.jsx`): an application on five building blocks, whose
   text for screen readers names every current member of `SAMKinds` in smarter-types. When a kind is added or
   removed there, update `blockFamilies` in `data.js` and the count in
