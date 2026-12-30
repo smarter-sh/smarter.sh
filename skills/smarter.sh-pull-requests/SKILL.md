@@ -38,6 +38,28 @@ themselves.
   `gh pr list --repo smarter-sh/smarter.sh --head alpha --state open`. If there is, update its
   description (`gh pr edit <number> --body-file ...`) rather than open another.
 
+## Merge `alpha` with a merge commit, never a squash
+
+The user merges `alpha` into `main` with **"Create a merge commit"**. "Squash and merge" puts one new
+commit on `main`, so git never learns that `alpha`'s own commits were merged, and GitHub lists all of
+them again in every later pull request (#177 listed 29 commits, 28 of them already released).
+
+- Before creating the pull request, compare the commits it will list with what it changes:
+
+  ```bash
+  git log --oneline origin/main..origin/alpha     # what GitHub will list
+  git diff --stat origin/main...origin/alpha      # what it really changes
+  ```
+
+  Commits listed there whose changes aren't in the diff were squashed into `main` earlier. Describe
+  only the ones that the diff contains, and tell the user how many old ones GitHub will list, and why.
+
+- When you hand over the pull request, remind the user to choose "Create a merge commit".
+- The first merge commit after a squash puts the old commits on `main`, so semantic-release will
+  probably repeat them in that release's notes, and a `feat` or a breaking change among them would
+  raise the version. Check for those and say so.
+- This is about `alpha` into `main` only. A Dependabot pull request into `alpha` can be squashed.
+
 ## Gather the material
 
 ```bash
@@ -48,8 +70,9 @@ git log --format='### %h %s%n%n%b' origin/main..origin/alpha   # their full mess
 git diff --stat origin/main...origin/alpha | tail -1   # files, additions, deletions
 ```
 
-Leave out `chore(release): ...` commits (semantic-release's) and merge commits. Build the
-description from every commit's body, never from memory. For each issue a commit names, check its
+Leave out `chore(release): ...` commits (semantic-release's) and merge commits. Leave out
+commits that an earlier squash already merged (above). Build the description from the body of every
+commit that remains, never from memory. For each issue a commit names, check its
 state: `gh issue view <n> --repo smarter-sh/smarter.sh --json state,title`.
 
 ## Fill in the template
@@ -89,4 +112,5 @@ gh pr create --repo smarter-sh/smarter.sh --base main --head alpha \
   --title "<main commit's subject>" --body-file <scratchpad>/pr-body.md
 ```
 
-Give the user the pull request's url, and say what you left out or couldn't verify.
+Give the user the pull request's url, say what you left out or couldn't verify, and remind them to
+merge it with a merge commit.
