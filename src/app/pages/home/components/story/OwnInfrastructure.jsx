@@ -2,7 +2,7 @@ import { hostingJobs } from '../../data'
 
 // The picture of self-hosting: Smarter does the three hard jobs of running an open-weight model, and
 // all of it stays inside your own infrastructure, whose edge is a ring of wagons, slowly circling. It
-// is drawn as the two pictures above it are (ProxyRoute.jsx, BuildingBlocks.jsx), with as little detail.
+// is drawn as the other two steps' pictures are (ProxyRoute.jsx, BuildingBlocks.jsx), with as little detail.
 const WIDTH = 124
 const HEIGHT = 62
 const PITCH_X = 134

@@ -3,12 +3,11 @@ import { Panel, rise } from './Blocks'
 import BuildingBlocks from './BuildingBlocks'
 
 // The project's second message, and its second flagship product: Smarter App Builder, which makes new
-// applications out of Smarter's building blocks. It is step two, a card like step one's above it
-// (TakeControl.jsx), with its words on the left and its picture on the right, as the cover has.
-const BuildYourOwn = () => (
+// applications out of Smarter's building blocks. It is step two, a tab like step one's before it
+// (Steps.jsx, TakeControl.jsx), with its words on the left and its picture on the right, as the cover has.
+const BuildYourOwn = ({ active }) => (
   <Panel
-    id="what-you-build"
-    kicker="Step two"
+    active={active}
     title="Empower your team to build their own solutions"
     subtitle="Tell Smarter App Builder what you need. It chooses the architectural building blocks, configures them, and brings your app to life."
     innerClassName="home-build"

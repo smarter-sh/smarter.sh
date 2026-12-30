@@ -58,7 +58,8 @@ this for every page that uses one. Add new pages there.
   order: take control of the AI that an organization already runs, then build, then self-host, then teach. The first is
   the Smarter Proxy Service and the second is Smarter App Builder, the project's two flagship products.
   The Proxy's SVG picture (`ProxyRoute.jsx`) is drawn like App Builder's, with the same few plain boxes: keep
-  both that simple, without icons or small print. The three step cards are laid out alike too: one or two short
+  both that simple, without icons or small print. The three are the tabs of one window (`Steps.jsx`), which advances on a
+  timer until the visitor pauses it or chooses a tab. They are laid out alike: a few short
   sentences, the picture and one button to the docs, which is where the details belong.
   The third step (`SelfHost.jsx`, with `OwnInfrastructure.jsx`) is running open-weight models, Smarter's `LLMHost`.
   App Builder's card (`BuildYourOwn.jsx`) has an SVG picture (`BuildingBlocks.jsx`): an application on five building blocks, whose

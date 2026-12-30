@@ -1,3 +1,18 @@
+## [0.18.14](https://github.com/smarter-sh/smarter.sh/compare/v0.18.13...v0.18.14) (2026-12-30)
+
+
+### Bug Fixes
+
+* **case-studies:** repair links to files that moved on GitHub ([1b61f75](https://github.com/smarter-sh/smarter.sh/commit/1b61f75851fdb62bacccce50ed7f6a4fb0507011))
+* **home:** lead with the Smarter Proxy Service ([af4a5fa](https://github.com/smarter-sh/smarter.sh/commit/af4a5fa19b6c2098784eb3ddec6a547c3df9194f))
+* **home:** move the video to the cover and redraw App Builder ([b223567](https://github.com/smarter-sh/smarter.sh/commit/b223567cb6d2d6fca02e00468723424111c461f1)), closes [hi#resolution](https://github.com/hi/issues/resolution)
+* **home:** present the Proxy Service and App Builder as flagships ([ecc5b6f](https://github.com/smarter-sh/smarter.sh/commit/ecc5b6f32076ee7554ab35a2b9b4c91f3728dd95))
+* **home:** say learn, build and extend, and repair the purgecss bump ([1dde689](https://github.com/smarter-sh/smarter.sh/commit/1dde689f701ad23346c70336b89f2d89e3daf7e4)), closes [#168](https://github.com/smarter-sh/smarter.sh/issues/168)
+* **home:** separate the Proxy message from building new applications ([33eba81](https://github.com/smarter-sh/smarter.sh/commit/33eba81f027da484a2b065db7df53fe809973dd2))
+* **home:** show the three steps as tabs that advance on a timer ([09c26dc](https://github.com/smarter-sh/smarter.sh/commit/09c26dc26e9c10769aaa9264bb989d48d5552b86))
+* **home:** simplify the Proxy card and add a self-hosting step ([b5f39c4](https://github.com/smarter-sh/smarter.sh/commit/b5f39c4e54bc8cf75a023e12551e7da8b8701faa))
+* **site:** correct the release status and the course count ([9481204](https://github.com/smarter-sh/smarter.sh/commit/94812049bd611c995006a43012eadade85662bb4))
+
 ## [0.18.13](https://github.com/smarter-sh/smarter.sh/compare/v0.18.12...v0.18.13) (2026-12-30)
 
 

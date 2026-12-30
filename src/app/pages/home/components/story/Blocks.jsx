@@ -9,7 +9,8 @@ export const usePanel = () => useContext(PanelContext)
 // A dark panel in the look of the Smarter pitch deck (story.css): the deck's background and glow,
 // its kicker, heading and subtitle. By default it is a card in the dashboard's grid; bleed makes it
 // a band as wide as the window, as the cover is. Its .home-rise children rise into place, in --i
-// order, when it first scrolls into view.
+// order, when it first scrolls into view. In a tab, active says whether it is the selected one, so that
+// they rise again each time it is.
 export const Panel = ({
   id,
   label,
@@ -18,6 +19,7 @@ export const Panel = ({
   title,
   subtitle,
   bleed = false,
+  active = true,
   className,
   innerClassName,
   children,
@@ -31,7 +33,7 @@ export const Panel = ({
       className={cn(
         'home-dark',
         bleed ? 'home-dark-band' : 'home-dark-card',
-        view.seen && 'is-on',
+        view.seen && active && 'is-on',
         className
       )}
     >
