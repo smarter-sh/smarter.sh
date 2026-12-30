@@ -1,3 +1,10 @@
+## [0.18.13](https://github.com/smarter-sh/smarter.sh/compare/v0.18.12...v0.18.13) (2026-12-30)
+
+
+### Bug Fixes
+
+* **home:** simplify the Proxy card and add a self-hosting step ([#177](https://github.com/smarter-sh/smarter.sh/issues/177)) ([da0151b](https://github.com/smarter-sh/smarter.sh/commit/da0151be90976f7c61f6146bf69bbcdd6f36ed3b)), closes [#157](https://github.com/smarter-sh/smarter.sh/issues/157)
+
 ## [0.18.12](https://github.com/smarter-sh/smarter.sh/compare/v0.18.11...v0.18.12) (2026-12-29)
 
 
