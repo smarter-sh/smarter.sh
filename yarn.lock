@@ -1766,10 +1766,10 @@
   dependencies:
     "@sinonjs/commons" "^3.0.1"
 
-"@smarter.sh/ui-widgets@^0.36.4":
-  version "0.36.4"
-  resolved "https://registry.yarnpkg.com/@smarter.sh/ui-widgets/-/ui-widgets-0.36.4.tgz#8f119ecca1742fd7b93ba11914ac9045c60d2f7e"
-  integrity sha512-jrB2+cWdn7SDD3QQI5A1bKPJiPKY/a2M03Qywzb2s6N9r/OpNyNWFKqFL/dpajm+uxQdENhVJN7+utb76JWVeg==
+"@smarter.sh/ui-widgets@^1.17.4":
+  version "1.17.4"
+  resolved "https://registry.yarnpkg.com/@smarter.sh/ui-widgets/-/ui-widgets-1.17.4.tgz#49b3f1868f3e683c0d1d4ffefcf4f3c60633b351"
+  integrity sha512-4MeqAyTXgrlGm5ilDdJKjMuZDrYU/VGzfEh+l5uXxHfu2ej2s5S1hlY6tQh0zkTfAK2zUO78GsFocwTszz+J4Q==
 
 "@tailwindcss/forms@^0.5.9":
   version "0.5.11"
